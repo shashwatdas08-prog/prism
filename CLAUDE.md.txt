@@ -1,0 +1,13 @@
+# Project: PRISM — Deterministic Financial Forensic & Tax Leakage Graph Engine
+
+## Non-Negotiable Constraints
+1. ZERO PAID SERVICES OR EXTERNAL APIs: Never use OpenAI, Anthropic, AWS, Google Cloud, or any paid/key-gated external API in the codebase.
+2. 100% Open-Source Stack:
+   - Backend: Python 3.11+, FastAPI, Pydantic v2, NetworkX, RapidFuzz, ReportLab, `rapidocr-onnxruntime` (CPU), Pillow
+   - Frontend: Next.js (App Router), TypeScript, Tailwind CSS, `react-force-graph-2d` (loaded via `next/dynamic` with `ssr: false`)
+3. Brand & Design Freedom:
+   - Brand everything as **PRISM**.
+   - You have full creative freedom over UI design, color palette, typography, and interactions. Optimize for an **asynchronous online hackathon judge** who opens the URL cold with zero instructions: the value, recoverable rupee amounts, and interactive fraud graph must be self-evident within 5 seconds.
+4. Quality & Verification Rules:
+   - No dummy/hardcoded fake findings—all findings MUST be dynamically computed by `graph_engine.py` from the ingested documents.
+   - Always run `pytest` (backend) and `npm run build` (frontend) and fix all errors before concluding any phase.
