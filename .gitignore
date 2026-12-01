@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.pytest_cache/
+
+# PRISM generated data (regenerate with generate_sample_data.py)
+backend/data/sample/images/
+backend/data/sample/notices/
+backend/data/sample/test_notice.pdf
+
+# Node
+node_modules/
+.next/
+
+# IDE
+.vscode/
+.idea/
+
+# Superpowers scratch
+.superpowers/
