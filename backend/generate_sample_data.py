@@ -38,7 +38,17 @@ for d in [OUTPUT_DIR, INVOICES_DIR, IMAGES_DIR, GSTR2B_DIR, BANK_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 # Company constants
-DECCAN_GSTIN = "36AABCD4821M1Z8"
+def _gstin(base14: str) -> str:
+    """Official GSTIN checksum: ISO-7064 MOD 37-36 with digit folding."""
+    chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    s, factor = 0, 1
+    for ch in base14:
+        d = factor * chars.index(ch)
+        s += d // 36 + d % 36
+        factor = 2 if factor == 1 else 1
+    return base14 + chars[(36 - s % 36) % 36]
+
+DECCAN_GSTIN = _gstin("36AABCD4821M1Z")
 DECCAN_NAME = "Deccan Precision Components Pvt Ltd"
 DECCAN_ADDR = "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
 DECCAN_STATE = "Telangana"
@@ -50,29 +60,29 @@ Q3_END = date(2025, 12, 31)
 
 # Vendor pool for clean invoices
 CLEAN_VENDORS = [
-    ("36AAACV1234B1Z2", "Telangana Industrial Fasteners", "Plot 12, IDA Cherlapally, Hyderabad"),
-    ("36AABCK5678D1Z4", "Kaveri Steel Supplies", "Sy No 89, Patancheru, Sangareddy"),
-    ("36AACCN9876F1Z6", "Narmada Impex", "Industrial Estate, Jeedimetla, Hyderabad"),
-    ("36AADCV4321G1Z8", "Vortex Alloys", "Phase III, IDA Balanagar, Hyderabad"),
-    ("36AAECM2468H1Z9", "Kaveri Trading Co", "H.No 5-4-32, Secunderabad"),
-    ("36AAFCP1357J1Z1", "Sri Venkateshwara Electricals", "Mallapur, Hyderabad"),
-    ("36AAGCR9753K1Z3", "Prasad Hydraulics", "Balanagar, Hyderabad"),
-    ("36AAHCS8642L1Z5", "Deccan Bearings", "Nacharam, Hyderabad"),
-    ("36AAICS7531M1Z7", "Hyderabad Pneumatics", "Kukatpally, Hyderabad"),
-    ("36AAJCT6420N1Z9", "Telangana Tools & Dies", "Sanathnagar, Hyderabad"),
+    (_gstin("36AAACV1234B1Z"), "Telangana Industrial Fasteners", "Plot 12, IDA Cherlapally, Hyderabad"),
+    (_gstin("36AABCK5678D1Z"), "Kaveri Steel Supplies", "Sy No 89, Patancheru, Sangareddy"),
+    (_gstin("36AACCN9876F1Z"), "Narmada Impex", "Industrial Estate, Jeedimetla, Hyderabad"),
+    (_gstin("36AADCV4321G1Z"), "Vortex Alloys", "Phase III, IDA Balanagar, Hyderabad"),
+    (_gstin("36AAECM2468H1Z"), "Kaveri Trading Co", "H.No 5-4-32, Secunderabad"),
+    (_gstin("36AAFCP1357J1Z"), "Sri Venkateshwara Electricals", "Mallapur, Hyderabad"),
+    (_gstin("36AAGCR9753K1Z"), "Prasad Hydraulics", "Balanagar, Hyderabad"),
+    (_gstin("36AAHCS8642L1Z"), "Deccan Bearings", "Nacharam, Hyderabad"),
+    (_gstin("36AAICS7531M1Z"), "Hyderabad Pneumatics", "Kukatpally, Hyderabad"),
+    (_gstin("36AAJCT6420N1Z"), "Telangana Tools & Dies", "Sanathnagar, Hyderabad"),
 ]
 
 # Trap-specific vendors (some overlap with clean)
 TRAP_VENDORS = {
-    "vortex": ("36AADCV4321G1Z8", "Vortex Alloys", "Phase III, IDA Balanagar, Hyderabad"),
-    "kaveri_t": ("36AAECM2468H1Z9", "Kaveri Trading Co", "H.No 5-4-32, Secunderabad"),
-    "narmada": ("36AACCN9876F1Z6", "Narmada Impex", "Industrial Estate, Jeedimetla, Hyderabad"),
-    "medical_vendor": ("36AAMCV1111A1Z4", "MediCare Surgicals", "Ameerpet, Hyderabad"),
-    "grain_vendor": ("36AAGCV2222B1Z6", "Annapurna Grains", "Koti, Hyderabad"),
-    "fasteners_vendor": ("36AAACV1234B1Z2", "Telangana Industrial Fasteners", "Plot 12, IDA Cherlapally, Hyderabad"),
-    "cancelled_vendor": ("36AACCV9999C1Z8", "Cancelled Steel Traders", "Old City, Hyderabad"),
-    "split_vendor": ("36AASCV5555D1Z1", "Split Invoice Traders", "Begumpet, Hyderabad"),
-    "fuzzy_vendor": ("36AAFCV7777E1Z3", "Fuzzy Billers", "Somajiguda, Hyderabad"),
+    "vortex": (_gstin("36AADCV4321G1Z"), "Vortex Alloys", "Phase III, IDA Balanagar, Hyderabad"),
+    "kaveri_t": (_gstin("36AAECM2468H1Z"), "Kaveri Trading Co", "H.No 5-4-32, Secunderabad"),
+    "narmada": (_gstin("36AACCN9876F1Z"), "Narmada Impex", "Industrial Estate, Jeedimetla, Hyderabad"),
+    "medical_vendor": (_gstin("36AAMCV1111A1Z"), "MediCare Surgicals", "Ameerpet, Hyderabad"),
+    "grain_vendor": (_gstin("36AAGCV2222B1Z"), "Annapurna Grains", "Koti, Hyderabad"),
+    "fasteners_vendor": (_gstin("36AAACV1234B1Z"), "Telangana Industrial Fasteners", "Plot 12, IDA Cherlapally, Hyderabad"),
+    "cancelled_vendor": (_gstin("36AACCV9999C1Z"), "Cancelled Steel Traders", "Old City, Hyderabad"),
+    "split_vendor": (_gstin("36AASCV5555D1Z"), "Split Invoice Traders", "Begumpet, Hyderabad"),
+    "fuzzy_vendor": (_gstin("36AAFCV7777E1Z"), "Fuzzy Billers", "Somajiguda, Hyderabad"),
 }
 
 # HSN codes with statutory rates

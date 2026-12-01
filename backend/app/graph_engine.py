@@ -49,7 +49,7 @@ CIRCULAR_MIN_CYCLE_VALUE = 100000  # ₹1L minimum
 SPLIT_INVOICE_THRESHOLD = 50000  # ₹50k e-Way bill threshold
 FUZZY_DUPLICATE_THRESHOLD = 90  # Fuzz ratio for invoice number similarity
 FUZZY_DATE_WINDOW_DAYS = 5  # Days window for fuzzy duplicates
-MIN_EWAY_BILL_MARGIN = 0.02  # 2% margin retention check
+MIN_RING_MARGIN = 0.02  # ring invoices must stay within 2% of each other's value
 
 
 # ============================================================================
@@ -295,7 +295,7 @@ class ForensicGraphBuilder:
             self.graph.nodes[node_id]["cancellation_date"] = info.get("cancellation_date")
 
 
-DECCAN_GSTIN = "36AABCD4821M1Z8"
+DECCAN_GSTIN = "36AABCD4821M1ZL"
 DECCAN_NAME = "Deccan Precision Components Pvt Ltd"
 
 
@@ -361,11 +361,10 @@ def detect_circular_trading(graph: nx.MultiDiGraph) -> list[ForensicFinding]:
         if total_taxable < CIRCULAR_MIN_CYCLE_VALUE:
             continue
 
-        # Check margin retention (<2%)
-        # Margin = (sum of output taxable - sum of input taxable) / sum of input taxable
-        # In a perfect circle, money flows around and comes back
-        margin = 0.0  # Simplified: perfect circle has near-zero margin
-        if margin >= MIN_EWAY_BILL_MARGIN:
+        # Check margin retention (<2%): ring invoice values must be near-identical
+        values = [e[2].get("taxable_inr", 0) for e in cycle_edges]
+        margin = (max(values) - min(values)) / max(values) if max(values) > 0 else 0.0
+        if margin > MIN_RING_MARGIN:
             continue
 
         finding_counter += 1
@@ -492,7 +491,7 @@ def detect_itc_and_hsn_leakage(graph: nx.MultiDiGraph) -> list[ForensicFinding]:
         cancellation_date_str = vendor_node.get("cancellation_date")
         if gstin_status == "CANCELLED" and cancellation_date_str:
             cancel_date = parse_date(cancellation_date_str)
-            if inv_date > cancel_date + timedelta(days=0):  # Invoice after cancellation
+            if inv_date >= cancel_date:  # Invoice on or after cancellation
                 days_after = (inv_date - cancel_date).days
                 finding_counter += 1
                 findings.append(ForensicFinding(
@@ -588,23 +587,14 @@ def detect_duplicates_and_splits(graph: nx.MultiDiGraph) -> list[ForensicFinding
             if inv1["vendor_gstin"] != inv2["vendor_gstin"]:
                 continue
 
-            # Similar invoice numbers: fuzz on full string + trailing-number match
-            def normalize_inv_num(s: str) -> str:
-                return re.sub(r"[^A-Za-z0-9]", "", s)
-
+            # Duplicate invoice numbers: must share the same trailing number
+            # (high fuzz ratio alone flags sequential numbers like 940/941)
             def trailing_num(s: str) -> str:
                 m = re.search(r"(\d+)$", s)
                 return m.group(1) if m else ""
 
-            same_trailing_num = (
-                trailing_num(inv1["invoice_number"]) == trailing_num(inv2["invoice_number"])
-                and trailing_num(inv1["invoice_number"]) != ""
-            )
-            num_ratio = max(
-                fuzz.ratio(inv1["invoice_number"], inv2["invoice_number"]),
-                fuzz.ratio(normalize_inv_num(inv1["invoice_number"]), normalize_inv_num(inv2["invoice_number"])),
-            )
-            if num_ratio < FUZZY_DUPLICATE_THRESHOLD and not same_trailing_num:
+            t1, t2 = trailing_num(inv1["invoice_number"]), trailing_num(inv2["invoice_number"])
+            if not t1 or t1 != t2:
                 continue
 
             # Same or very close amounts
@@ -632,7 +622,7 @@ def detect_duplicates_and_splits(graph: nx.MultiDiGraph) -> list[ForensicFinding
                            f"({inv1['invoice_date'].strftime('%d-%m-%Y')}) and "
                            f"'{inv2['invoice_number']}' ({inv2['invoice_date'].strftime('%d-%m-%Y')}) "
                            f"from {inv1['vendor_name']} ({inv1['vendor_gstin']}). "
-                           f"Invoice numbers {num_ratio}% similar, amounts ₹{inv1['total']:,.2f} vs ₹{inv2['total']:,.2f}, "
+                           f"Invoice numbers share trailing id '{t1}', amounts ₹{inv1['total']:,.2f} vs ₹{inv2['total']:,.2f}, "
                            f"{date_diff} days apart. Duplicate ITC: ₹{inv2['tax']:,.2f}.",
                 recommended_action="Reverse ITC on duplicate invoice. Issue show-cause notice to vendor. "
                                   "Penalty u/s 73/74 for fraudulent duplicate billing.",

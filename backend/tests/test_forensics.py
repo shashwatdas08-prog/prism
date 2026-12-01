@@ -37,7 +37,7 @@ class TestGraphStructure:
         assert len(payload.edges) >= 30, "Graph should have 35+ invoice edges plus bank transfers"
 
     def test_deccan_node_present(self, payload):
-        deccan = [n for n in payload.nodes if n.gstin == "36AABCD4821M1Z8"]
+        deccan = [n for n in payload.nodes if n.gstin == "36AABCD4821M1ZL"]
         assert len(deccan) == 1
 
     def test_kpis_populated(self, payload):

@@ -33,44 +33,33 @@ def load_hsn_slabs() -> dict[str, dict[str, Any]]:
 HSN_SLABS = load_hsn_slabs()
 
 
+GSTIN_CHARSET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
 def validate_gstin_checksum(gstin: str) -> bool:
-    """Validate 15-character Indian GSTIN checksum (Modulus 36 - official algorithm)."""
+    """Validate 15-character Indian GSTIN checksum (ISO-7064 MOD 37-36 with digit folding)."""
     if len(gstin) != 15:
         return False
-    # GSTIN format: 2 digits (state) + 5 chars + 4 digits + 1 char (entity) + 1 char + 1 char (Z) + 1 char (checksum)
     if not re.match(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[0-9A-Z]{1}[Z]{1}[0-9A-Z]{1}$", gstin):
         return False
-    # Official GSTIN Modulus 36 checksum algorithm
-    # Weights from right to left: 2,3,4,5,6,7,8,9,10,11,12,13,14,2,3...
-    chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    total = 0
-    factor = 2
-    for ch in reversed(gstin[:14]):
-        val = chars.index(ch)
-        total += val * factor
-        factor += 1
-        if factor > 14:
-            factor = 2
-    check_val = (36 - (total % 36)) % 36
-    expected = chars[check_val]
-    return gstin[14] == expected
+    s, factor = 0, 1
+    for ch in gstin[:14]:
+        d = factor * GSTIN_CHARSET.index(ch)
+        s += d // 36 + d % 36
+        factor = 2 if factor == 1 else 1
+    return GSTIN_CHARSET[(36 - s % 36) % 36] == gstin[14]
 
 
 def compute_gstin_checksum(base_14: str) -> str:
     """Compute the checksum character for a 14-character GSTIN base."""
     if len(base_14) != 14:
         raise ValueError("Base must be 14 characters")
-    chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    total = 0
-    factor = 2
-    for ch in reversed(base_14):
-        val = chars.index(ch)
-        total += val * factor
-        factor += 1
-        if factor > 14:
-            factor = 2
-    check_val = (36 - (total % 36)) % 36
-    return chars[check_val]
+    s, factor = 0, 1
+    for ch in base_14:
+        d = factor * GSTIN_CHARSET.index(ch)
+        s += d // 36 + d % 36
+        factor = 2 if factor == 1 else 1
+    return GSTIN_CHARSET[(36 - s % 36) % 36]
 
 
 class LineItem(BaseModel):

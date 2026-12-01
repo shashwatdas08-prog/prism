@@ -16,13 +16,17 @@ from app.schemas import (
 
 class TestGSTINValidation:
     def test_valid_gstin(self):
-        assert validate_gstin_checksum("36AABCD4821M1Z8") is True
+        assert validate_gstin_checksum("36AABCD4821M1ZL") is True
+
+    def test_known_real_gstin(self):
+        # Public, well-formed GSTIN (ISO-7064 MOD 37-36 checksum)
+        assert validate_gstin_checksum("27AAPFU0939F1ZV") is True
 
     def test_invalid_gstin(self):
-        assert validate_gstin_checksum("36AABCD4821M1Z9") is False
+        assert validate_gstin_checksum("36AABCD4821M1Z8") is False
 
     def test_compute_checksum(self):
-        assert compute_gstin_checksum("36AABCD4821M1Z") == "8"
+        assert compute_gstin_checksum("36AABCD4821M1Z") == "L"
 
     def test_invalid_length(self):
         assert validate_gstin_checksum("36AABCD4821M1Z") is False
@@ -155,9 +159,9 @@ class TestExtractedDocument:
         doc = ExtractedDocument(
             doc_id="DOC-001",
             source_file="inv.pdf",
-            supplier_gstin="36AABCD4821M1Z8",
+            supplier_gstin="36AABCD4821M1ZL",
             supplier_name="Test Vendor",
-            recipient_gstin="36AABCD4821M1Z8",
+            recipient_gstin="36AABCD4821M1ZL",
             line_items=items,
         )
         assert doc.total_taxable == 2000

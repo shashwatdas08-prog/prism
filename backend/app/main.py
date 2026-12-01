@@ -55,16 +55,22 @@ def audit_sample() -> GraphPayload:
 
 
 @app.post("/api/audit/upload")
-async def audit_upload(files: list[UploadFile] = File(...)) -> GraphPayload:
+def audit_upload(files: list[UploadFile] = File(...)) -> GraphPayload:
     """Upload invoice images/PDFs (and optional CSVs) and run live forensic analysis."""
     if not files:
         raise HTTPException(status_code=400, detail="No files uploaded")
+
+    MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB per file
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         invoice_paths: list[Path] = []
 
         for f in files:
+            size = f.file.seek(0, 2)
+            f.file.seek(0)
+            if size > MAX_UPLOAD_BYTES:
+                raise HTTPException(status_code=413, detail=f"{f.filename} exceeds 10 MB limit")
             dest = tmp_dir / f.filename.replace("/", "_").replace("\\", "_")
             with open(dest, "wb") as out:
                 shutil.copyfileobj(f.file, out)
@@ -122,16 +128,13 @@ async def audit_upload(files: list[UploadFile] = File(...)) -> GraphPayload:
 @app.get("/api/documents/{doc_id:path}/image")
 def get_document_image(doc_id: str):
     """Serve the rendered invoice PNG for a document (invoice number)."""
+    if ".." in doc_id:
+        raise HTTPException(status_code=400, detail="Invalid document id")
     # doc_id may be an invoice number like "INV/25-26/910"
-    safe_name = doc_id.replace("/", "_").replace("-", "_")
+    safe_name = doc_id.replace("/", "_").replace("\\", "_").replace("-", "_")
     image_path = IMAGES_DIR / f"{safe_name}.png"
     if not image_path.exists():
-        # Try raw doc_id as filename
-        alt = IMAGES_DIR / f"{doc_id}.png"
-        if alt.exists():
-            image_path = alt
-        else:
-            raise HTTPException(status_code=404, detail=f"Document image not found: {doc_id}")
+        raise HTTPException(status_code=404, detail=f"Document image not found: {doc_id}")
     return FileResponse(image_path, media_type="image/png")
 
 

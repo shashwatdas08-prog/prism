@@ -84,7 +84,7 @@ def parse_ocr_results(ocr_items: list[dict], source_file: str, doc_id: str) -> E
     # Extract GSTINs
     gstins = GSTIN_PATTERN.findall(full_text)
     supplier_gstin = gstins[0] if gstins else "UNKNOWN00000000"
-    recipient_gstin = gstins[1] if len(gstins) > 1 else "36AABCD4821M1Z8"
+    recipient_gstin = gstins[1] if len(gstins) > 1 else "36AABCD4821M1ZL"
 
     # Extract HSN codes and amounts from line-item regions
     line_items: list[LineItem] = []
@@ -171,16 +171,17 @@ def parse_ocr_results(ocr_items: list[dict], source_file: str, doc_id: str) -> E
     )
 
 
-def ingest_file(file_path: Path, doc_id: str) -> ExtractedDocument:
+def ingest_file(file_path: Path, doc_id: str, engine: OCREngine | None = None) -> ExtractedDocument:
     """Ingest a single invoice file (PNG/JPG/PDF) and return ExtractedDocument."""
-    engine = OCREngine()
+    engine = engine or OCREngine()
     ocr_items, _ = engine.extract_from_file(file_path)
     return parse_ocr_results(ocr_items, file_path.name, doc_id)
 
 
 def ingest_files(file_paths: list[Path]) -> list[ExtractedDocument]:
-    """Ingest multiple files."""
+    """Ingest multiple files (one OCR model instance shared across all)."""
+    engine = OCREngine()
     docs = []
     for i, fp in enumerate(file_paths):
-        docs.append(ingest_file(fp, f"DOC-{i+1:04d}"))
+        docs.append(ingest_file(fp, f"DOC-{i+1:04d}", engine))
     return docs
