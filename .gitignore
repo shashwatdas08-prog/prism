@@ -1,17 +1,23 @@
-# Dependencies
+# Python Dependencies
 .venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node.js Dependencies
 node_modules/
+.next/
+
+# Environment Variables
+.env.local
+
+# Build Artifacts
 .next/
 /__tests__/
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-venv/
-env/
+# Python Environment
 direnv/
+.env
 
 # Docker
 .dockerignore
@@ -20,10 +26,5 @@ direnv/
 .vscode/
 .idea/
 
-# Environment variables
-.env.local
-.env.*.local
-.env.local.secret
-
-# Generated artifacts
-backend/data/sample/
+# Root-level generated
+README.md.user
