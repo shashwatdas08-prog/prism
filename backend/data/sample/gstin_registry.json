@@ -1,0 +1,78 @@
+{
+  "36AAACV1234B1ZY": {
+    "name": "Telangana Industrial Fasteners",
+    "status": "ACTIVE",
+    "address": "Plot 12, IDA Cherlapally, Hyderabad"
+  },
+  "36AABCK5678D1ZG": {
+    "name": "Kaveri Steel Supplies",
+    "status": "ACTIVE",
+    "address": "Sy No 89, Patancheru, Sangareddy"
+  },
+  "36AACCN9876F1Z0": {
+    "name": "Narmada Impex",
+    "status": "ACTIVE",
+    "address": "Industrial Estate, Jeedimetla, Hyderabad"
+  },
+  "36AADCV4321G1ZJ": {
+    "name": "Vortex Alloys",
+    "status": "ACTIVE",
+    "address": "Phase III, IDA Balanagar, Hyderabad"
+  },
+  "36AAECM2468H1ZD": {
+    "name": "Kaveri Trading Co",
+    "status": "ACTIVE",
+    "address": "H.No 5-4-32, Secunderabad"
+  },
+  "36AAFCP1357J1ZA": {
+    "name": "Sri Venkateshwara Electricals",
+    "status": "ACTIVE",
+    "address": "Mallapur, Hyderabad"
+  },
+  "36AAGCR9753K1ZP": {
+    "name": "Prasad Hydraulics",
+    "status": "ACTIVE",
+    "address": "Balanagar, Hyderabad"
+  },
+  "36AAHCS8642L1ZR": {
+    "name": "Deccan Bearings",
+    "status": "ACTIVE",
+    "address": "Nacharam, Hyderabad"
+  },
+  "36AAICS7531M1ZU": {
+    "name": "Hyderabad Pneumatics",
+    "status": "ACTIVE",
+    "address": "Kukatpally, Hyderabad"
+  },
+  "36AAJCT6420N1ZW": {
+    "name": "Telangana Tools & Dies",
+    "status": "ACTIVE",
+    "address": "Sanathnagar, Hyderabad"
+  },
+  "36AAMCV1111A1ZW": {
+    "name": "MediCare Surgicals",
+    "status": "ACTIVE",
+    "address": "Ameerpet, Hyderabad"
+  },
+  "36AAGCV2222B1ZU": {
+    "name": "Annapurna Grains",
+    "status": "ACTIVE",
+    "address": "Koti, Hyderabad"
+  },
+  "36AASCV5555D1ZW": {
+    "name": "Split Invoice Traders",
+    "status": "ACTIVE",
+    "address": "Begumpet, Hyderabad"
+  },
+  "36AAFCV7777E1ZV": {
+    "name": "Fuzzy Billers",
+    "status": "ACTIVE",
+    "address": "Somajiguda, Hyderabad"
+  },
+  "36AACCV9999C1ZQ": {
+    "name": "Cancelled Steel Traders",
+    "status": "CANCELLED",
+    "address": "Old City, Hyderabad",
+    "cancellation_date": "20-10-2025"
+  }
+}

@@ -1,0 +1,2786 @@
+[
+  {
+    "invoice_number": "INV/25-26/001",
+    "invoice_date": "2025-10-04",
+    "vendor": {
+      "gstin": "36AABCK5678D1ZG",
+      "name": "Kaveri Steel Supplies",
+      "address": "Sy No 89, Patancheru, Sangareddy"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 36,
+        "unit_price": 1193.73,
+        "tax_rate": 18,
+        "taxable": 42974.28,
+        "cgst": 3867.69,
+        "sgst": 3867.69,
+        "igst": 0.0,
+        "total": 50709.66
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 91,
+        "unit_price": 3729.27,
+        "tax_rate": 18,
+        "taxable": 339363.57,
+        "cgst": 30542.72,
+        "sgst": 30542.72,
+        "igst": 0.0,
+        "total": 400449.01
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 80,
+        "unit_price": 2167.42,
+        "tax_rate": 18,
+        "taxable": 173393.6,
+        "cgst": 15605.42,
+        "sgst": 15605.42,
+        "igst": 0.0,
+        "total": 204604.44
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 16,
+        "unit_price": 1171.33,
+        "tax_rate": 18,
+        "taxable": 18741.28,
+        "cgst": 1686.72,
+        "sgst": 1686.72,
+        "igst": 0.0,
+        "total": 22114.72
+      }
+    ],
+    "e_way_bill_no": "EWB9703905715",
+    "tax_summary": {
+      "taxable": 574472.73,
+      "cgst": 51702.55,
+      "sgst": 51702.55,
+      "igst": 0.0,
+      "total_tax": 103405.1,
+      "total_amount": 677877.83
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/002",
+    "invoice_date": "2025-12-31",
+    "vendor": {
+      "gstin": "36AADCV4321G1ZJ",
+      "name": "Vortex Alloys",
+      "address": "Phase III, IDA Balanagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 33,
+        "unit_price": 2301.12,
+        "tax_rate": 5,
+        "taxable": 75936.96,
+        "cgst": 1898.42,
+        "sgst": 1898.42,
+        "igst": 0.0,
+        "total": 79733.8
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 5,
+        "unit_price": 3818.16,
+        "tax_rate": 18,
+        "taxable": 19090.8,
+        "cgst": 1718.17,
+        "sgst": 1718.17,
+        "igst": 0.0,
+        "total": 22527.14
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 94,
+        "unit_price": 2170.81,
+        "tax_rate": 18,
+        "taxable": 204056.14,
+        "cgst": 18365.05,
+        "sgst": 18365.05,
+        "igst": 0.0,
+        "total": 240786.24
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 24,
+        "unit_price": 1155.04,
+        "tax_rate": 18,
+        "taxable": 27720.96,
+        "cgst": 2494.89,
+        "sgst": 2494.89,
+        "igst": 0.0,
+        "total": 32710.74
+      }
+    ],
+    "e_way_bill_no": "EWB8574149614",
+    "tax_summary": {
+      "taxable": 326804.86,
+      "cgst": 24476.53,
+      "sgst": 24476.53,
+      "igst": 0.0,
+      "total_tax": 48953.06,
+      "total_amount": 375757.92
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/003",
+    "invoice_date": "2025-10-12",
+    "vendor": {
+      "gstin": "36AABCK5678D1ZG",
+      "name": "Kaveri Steel Supplies",
+      "address": "Sy No 89, Patancheru, Sangareddy"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 50,
+        "unit_price": 4252.72,
+        "tax_rate": 18,
+        "taxable": 212636.0,
+        "cgst": 19137.24,
+        "sgst": 19137.24,
+        "igst": 0.0,
+        "total": 250910.48
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 10,
+        "unit_price": 3675.69,
+        "tax_rate": 18,
+        "taxable": 36756.9,
+        "cgst": 3308.12,
+        "sgst": 3308.12,
+        "igst": 0.0,
+        "total": 43373.14
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 53,
+        "unit_price": 486.12,
+        "tax_rate": 18,
+        "taxable": 25764.36,
+        "cgst": 2318.79,
+        "sgst": 2318.79,
+        "igst": 0.0,
+        "total": 30401.94
+      }
+    ],
+    "e_way_bill_no": "EWB1298737106",
+    "tax_summary": {
+      "taxable": 275157.26,
+      "cgst": 24764.15,
+      "sgst": 24764.15,
+      "igst": 0.0,
+      "total_tax": 49528.3,
+      "total_amount": 324685.56
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/004",
+    "invoice_date": "2025-11-07",
+    "vendor": {
+      "gstin": "36AADCV4321G1ZJ",
+      "name": "Vortex Alloys",
+      "address": "Phase III, IDA Balanagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 17,
+        "unit_price": 1962.62,
+        "tax_rate": 18,
+        "taxable": 33364.54,
+        "cgst": 3002.81,
+        "sgst": 3002.81,
+        "igst": 0.0,
+        "total": 39370.16
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 86,
+        "unit_price": 4187.14,
+        "tax_rate": 18,
+        "taxable": 360094.04,
+        "cgst": 32408.46,
+        "sgst": 32408.46,
+        "igst": 0.0,
+        "total": 424910.96
+      }
+    ],
+    "e_way_bill_no": "EWB5993561321",
+    "tax_summary": {
+      "taxable": 393458.58,
+      "cgst": 35411.27,
+      "sgst": 35411.27,
+      "igst": 0.0,
+      "total_tax": 70822.54,
+      "total_amount": 464281.12
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/005",
+    "invoice_date": "2025-10-27",
+    "vendor": {
+      "gstin": "36AAFCP1357J1ZA",
+      "name": "Sri Venkateshwara Electricals",
+      "address": "Mallapur, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 94,
+        "unit_price": 4689.61,
+        "tax_rate": 18,
+        "taxable": 440823.34,
+        "cgst": 39674.1,
+        "sgst": 39674.1,
+        "igst": 0.0,
+        "total": 520171.54
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 82,
+        "unit_price": 3211.39,
+        "tax_rate": 18,
+        "taxable": 263333.98,
+        "cgst": 23700.06,
+        "sgst": 23700.06,
+        "igst": 0.0,
+        "total": 310734.1
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 25,
+        "unit_price": 2365.08,
+        "tax_rate": 18,
+        "taxable": 59127.0,
+        "cgst": 5321.43,
+        "sgst": 5321.43,
+        "igst": 0.0,
+        "total": 69769.86
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 86,
+        "unit_price": 3471.99,
+        "tax_rate": 18,
+        "taxable": 298591.14,
+        "cgst": 26873.2,
+        "sgst": 26873.2,
+        "igst": 0.0,
+        "total": 352337.54
+      }
+    ],
+    "e_way_bill_no": "EWB1240251661",
+    "tax_summary": {
+      "taxable": 1061875.46,
+      "cgst": 95568.79,
+      "sgst": 95568.79,
+      "igst": 0.0,
+      "total_tax": 191137.58,
+      "total_amount": 1253013.04
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/006",
+    "invoice_date": "2025-11-10",
+    "vendor": {
+      "gstin": "36AAACV1234B1ZY",
+      "name": "Telangana Industrial Fasteners",
+      "address": "Plot 12, IDA Cherlapally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 13,
+        "unit_price": 1133.82,
+        "tax_rate": 18,
+        "taxable": 14739.66,
+        "cgst": 1326.57,
+        "sgst": 1326.57,
+        "igst": 0.0,
+        "total": 17392.8
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 32,
+        "unit_price": 3311.65,
+        "tax_rate": 12,
+        "taxable": 105972.8,
+        "cgst": 6358.37,
+        "sgst": 6358.37,
+        "igst": 0.0,
+        "total": 118689.54
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 87,
+        "unit_price": 2348.37,
+        "tax_rate": 5,
+        "taxable": 204308.19,
+        "cgst": 5107.7,
+        "sgst": 5107.7,
+        "igst": 0.0,
+        "total": 214523.59
+      }
+    ],
+    "e_way_bill_no": "EWB2137651678",
+    "tax_summary": {
+      "taxable": 325020.65,
+      "cgst": 12792.64,
+      "sgst": 12792.64,
+      "igst": 0.0,
+      "total_tax": 25585.28,
+      "total_amount": 350605.93
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/007",
+    "invoice_date": "2025-12-11",
+    "vendor": {
+      "gstin": "36AADCV4321G1ZJ",
+      "name": "Vortex Alloys",
+      "address": "Phase III, IDA Balanagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 100,
+        "unit_price": 2964.47,
+        "tax_rate": 18,
+        "taxable": 296447.0,
+        "cgst": 26680.23,
+        "sgst": 26680.23,
+        "igst": 0.0,
+        "total": 349807.46
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 51,
+        "unit_price": 1174.67,
+        "tax_rate": 5,
+        "taxable": 59908.17,
+        "cgst": 1497.7,
+        "sgst": 1497.7,
+        "igst": 0.0,
+        "total": 62903.57
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 70,
+        "unit_price": 2518.23,
+        "tax_rate": 18,
+        "taxable": 176276.1,
+        "cgst": 15864.85,
+        "sgst": 15864.85,
+        "igst": 0.0,
+        "total": 208005.8
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 19,
+        "unit_price": 848.92,
+        "tax_rate": 18,
+        "taxable": 16129.48,
+        "cgst": 1451.65,
+        "sgst": 1451.65,
+        "igst": 0.0,
+        "total": 19032.78
+      }
+    ],
+    "e_way_bill_no": "EWB8217611860",
+    "tax_summary": {
+      "taxable": 548760.75,
+      "cgst": 45494.43,
+      "sgst": 45494.43,
+      "igst": 0.0,
+      "total_tax": 90988.86,
+      "total_amount": 639749.61
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/008",
+    "invoice_date": "2025-10-09",
+    "vendor": {
+      "gstin": "36AAJCT6420N1ZW",
+      "name": "Telangana Tools & Dies",
+      "address": "Sanathnagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 81,
+        "unit_price": 4980.99,
+        "tax_rate": 5,
+        "taxable": 403460.19,
+        "cgst": 10086.5,
+        "sgst": 10086.5,
+        "igst": 0.0,
+        "total": 423633.19
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 75,
+        "unit_price": 4317.82,
+        "tax_rate": 18,
+        "taxable": 323836.5,
+        "cgst": 29145.28,
+        "sgst": 29145.28,
+        "igst": 0.0,
+        "total": 382127.06
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 92,
+        "unit_price": 3631.54,
+        "tax_rate": 18,
+        "taxable": 334101.68,
+        "cgst": 30069.15,
+        "sgst": 30069.15,
+        "igst": 0.0,
+        "total": 394239.98
+      }
+    ],
+    "e_way_bill_no": "EWB8047877267",
+    "tax_summary": {
+      "taxable": 1061398.37,
+      "cgst": 69300.93,
+      "sgst": 69300.93,
+      "igst": 0.0,
+      "total_tax": 138601.86,
+      "total_amount": 1200000.23
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/009",
+    "invoice_date": "2025-11-07",
+    "vendor": {
+      "gstin": "36AABCK5678D1ZG",
+      "name": "Kaveri Steel Supplies",
+      "address": "Sy No 89, Patancheru, Sangareddy"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 63,
+        "unit_price": 115.9,
+        "tax_rate": 18,
+        "taxable": 7301.7,
+        "cgst": 657.15,
+        "sgst": 657.15,
+        "igst": 0.0,
+        "total": 8616.0
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 69,
+        "unit_price": 3833.61,
+        "tax_rate": 18,
+        "taxable": 264519.09,
+        "cgst": 23806.72,
+        "sgst": 23806.72,
+        "igst": 0.0,
+        "total": 312132.53
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 85,
+        "unit_price": 1562.38,
+        "tax_rate": 18,
+        "taxable": 132802.3,
+        "cgst": 11952.21,
+        "sgst": 11952.21,
+        "igst": 0.0,
+        "total": 156706.72
+      }
+    ],
+    "e_way_bill_no": "EWB3615507143",
+    "tax_summary": {
+      "taxable": 404623.09,
+      "cgst": 36416.08,
+      "sgst": 36416.08,
+      "igst": 0.0,
+      "total_tax": 72832.16,
+      "total_amount": 477455.25
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/010",
+    "invoice_date": "2025-11-17",
+    "vendor": {
+      "gstin": "36AACCN9876F1Z0",
+      "name": "Narmada Impex",
+      "address": "Industrial Estate, Jeedimetla, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 81,
+        "unit_price": 1688.36,
+        "tax_rate": 18,
+        "taxable": 136757.16,
+        "cgst": 12308.14,
+        "sgst": 12308.14,
+        "igst": 0.0,
+        "total": 161373.44
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 19,
+        "unit_price": 4652.58,
+        "tax_rate": 18,
+        "taxable": 88399.02,
+        "cgst": 7955.91,
+        "sgst": 7955.91,
+        "igst": 0.0,
+        "total": 104310.84
+      }
+    ],
+    "e_way_bill_no": "EWB2320763135",
+    "tax_summary": {
+      "taxable": 225156.18,
+      "cgst": 20264.05,
+      "sgst": 20264.05,
+      "igst": 0.0,
+      "total_tax": 40528.1,
+      "total_amount": 265684.28
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/011",
+    "invoice_date": "2025-10-31",
+    "vendor": {
+      "gstin": "36AAACV1234B1ZY",
+      "name": "Telangana Industrial Fasteners",
+      "address": "Plot 12, IDA Cherlapally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 15,
+        "unit_price": 3686.35,
+        "tax_rate": 18,
+        "taxable": 55295.25,
+        "cgst": 4976.57,
+        "sgst": 4976.57,
+        "igst": 0.0,
+        "total": 65248.39
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 73,
+        "unit_price": 3852.59,
+        "tax_rate": 18,
+        "taxable": 281239.07,
+        "cgst": 25311.52,
+        "sgst": 25311.52,
+        "igst": 0.0,
+        "total": 331862.11
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 89,
+        "unit_price": 2428.88,
+        "tax_rate": 18,
+        "taxable": 216170.32,
+        "cgst": 19455.33,
+        "sgst": 19455.33,
+        "igst": 0.0,
+        "total": 255080.98
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 38,
+        "unit_price": 2685.6,
+        "tax_rate": 18,
+        "taxable": 102052.8,
+        "cgst": 9184.75,
+        "sgst": 9184.75,
+        "igst": 0.0,
+        "total": 120422.3
+      }
+    ],
+    "e_way_bill_no": "EWB7900268326",
+    "tax_summary": {
+      "taxable": 654757.44,
+      "cgst": 58928.17,
+      "sgst": 58928.17,
+      "igst": 0.0,
+      "total_tax": 117856.34,
+      "total_amount": 772613.78
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/012",
+    "invoice_date": "2025-12-09",
+    "vendor": {
+      "gstin": "36AADCV4321G1ZJ",
+      "name": "Vortex Alloys",
+      "address": "Phase III, IDA Balanagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 96,
+        "unit_price": 1627.41,
+        "tax_rate": 18,
+        "taxable": 156231.36,
+        "cgst": 14060.82,
+        "sgst": 14060.82,
+        "igst": 0.0,
+        "total": 184353.0
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 61,
+        "unit_price": 4508.11,
+        "tax_rate": 12,
+        "taxable": 274994.71,
+        "cgst": 16499.68,
+        "sgst": 16499.68,
+        "igst": 0.0,
+        "total": 307994.07
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 20,
+        "unit_price": 1314.74,
+        "tax_rate": 18,
+        "taxable": 26294.8,
+        "cgst": 2366.53,
+        "sgst": 2366.53,
+        "igst": 0.0,
+        "total": 31027.86
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 48,
+        "unit_price": 203.07,
+        "tax_rate": 18,
+        "taxable": 9747.36,
+        "cgst": 877.26,
+        "sgst": 877.26,
+        "igst": 0.0,
+        "total": 11501.88
+      }
+    ],
+    "e_way_bill_no": "EWB3379074819",
+    "tax_summary": {
+      "taxable": 467268.23,
+      "cgst": 33804.29,
+      "sgst": 33804.29,
+      "igst": 0.0,
+      "total_tax": 67608.58,
+      "total_amount": 534876.81
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/013",
+    "invoice_date": "2025-10-29",
+    "vendor": {
+      "gstin": "36AAJCT6420N1ZW",
+      "name": "Telangana Tools & Dies",
+      "address": "Sanathnagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 95,
+        "unit_price": 3192.4,
+        "tax_rate": 18,
+        "taxable": 303278.0,
+        "cgst": 27295.02,
+        "sgst": 27295.02,
+        "igst": 0.0,
+        "total": 357868.04
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 13,
+        "unit_price": 4536.56,
+        "tax_rate": 18,
+        "taxable": 58975.28,
+        "cgst": 5307.78,
+        "sgst": 5307.78,
+        "igst": 0.0,
+        "total": 69590.84
+      }
+    ],
+    "e_way_bill_no": "EWB8987073217",
+    "tax_summary": {
+      "taxable": 362253.28,
+      "cgst": 32602.8,
+      "sgst": 32602.8,
+      "igst": 0.0,
+      "total_tax": 65205.6,
+      "total_amount": 427458.88
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/014",
+    "invoice_date": "2025-12-05",
+    "vendor": {
+      "gstin": "36AABCK5678D1ZG",
+      "name": "Kaveri Steel Supplies",
+      "address": "Sy No 89, Patancheru, Sangareddy"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 90,
+        "unit_price": 2478.53,
+        "tax_rate": 18,
+        "taxable": 223067.7,
+        "cgst": 20076.09,
+        "sgst": 20076.09,
+        "igst": 0.0,
+        "total": 263219.88
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 97,
+        "unit_price": 4684.02,
+        "tax_rate": 18,
+        "taxable": 454349.94,
+        "cgst": 40891.49,
+        "sgst": 40891.49,
+        "igst": 0.0,
+        "total": 536132.92
+      }
+    ],
+    "e_way_bill_no": "EWB3030106617",
+    "tax_summary": {
+      "taxable": 677417.64,
+      "cgst": 60967.58,
+      "sgst": 60967.58,
+      "igst": 0.0,
+      "total_tax": 121935.16,
+      "total_amount": 799352.8
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/015",
+    "invoice_date": "2025-11-22",
+    "vendor": {
+      "gstin": "36AAHCS8642L1ZR",
+      "name": "Deccan Bearings",
+      "address": "Nacharam, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 17,
+        "unit_price": 3329.02,
+        "tax_rate": 18,
+        "taxable": 56593.34,
+        "cgst": 5093.4,
+        "sgst": 5093.4,
+        "igst": 0.0,
+        "total": 66780.14
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 59,
+        "unit_price": 2114.4,
+        "tax_rate": 12,
+        "taxable": 124749.6,
+        "cgst": 7484.98,
+        "sgst": 7484.98,
+        "igst": 0.0,
+        "total": 139719.56
+      }
+    ],
+    "e_way_bill_no": "EWB9822598054",
+    "tax_summary": {
+      "taxable": 181342.94,
+      "cgst": 12578.38,
+      "sgst": 12578.38,
+      "igst": 0.0,
+      "total_tax": 25156.76,
+      "total_amount": 206499.7
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/016",
+    "invoice_date": "2025-10-08",
+    "vendor": {
+      "gstin": "36AABCK5678D1ZG",
+      "name": "Kaveri Steel Supplies",
+      "address": "Sy No 89, Patancheru, Sangareddy"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 18,
+        "unit_price": 1318.42,
+        "tax_rate": 12,
+        "taxable": 23731.56,
+        "cgst": 1423.89,
+        "sgst": 1423.89,
+        "igst": 0.0,
+        "total": 26579.34
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 73,
+        "unit_price": 2298.21,
+        "tax_rate": 18,
+        "taxable": 167769.33,
+        "cgst": 15099.24,
+        "sgst": 15099.24,
+        "igst": 0.0,
+        "total": 197967.81
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 28,
+        "unit_price": 1464.87,
+        "tax_rate": 5,
+        "taxable": 41016.36,
+        "cgst": 1025.41,
+        "sgst": 1025.41,
+        "igst": 0.0,
+        "total": 43067.18
+      }
+    ],
+    "e_way_bill_no": "EWB4965395580",
+    "tax_summary": {
+      "taxable": 232517.25,
+      "cgst": 17548.54,
+      "sgst": 17548.54,
+      "igst": 0.0,
+      "total_tax": 35097.08,
+      "total_amount": 267614.33
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/017",
+    "invoice_date": "2025-12-10",
+    "vendor": {
+      "gstin": "36AAHCS8642L1ZR",
+      "name": "Deccan Bearings",
+      "address": "Nacharam, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 88,
+        "unit_price": 4996.48,
+        "tax_rate": 18,
+        "taxable": 439690.24,
+        "cgst": 39572.12,
+        "sgst": 39572.12,
+        "igst": 0.0,
+        "total": 518834.48
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 16,
+        "unit_price": 4639.2,
+        "tax_rate": 18,
+        "taxable": 74227.2,
+        "cgst": 6680.45,
+        "sgst": 6680.45,
+        "igst": 0.0,
+        "total": 87588.1
+      }
+    ],
+    "e_way_bill_no": "EWB4645120421",
+    "tax_summary": {
+      "taxable": 513917.44,
+      "cgst": 46252.57,
+      "sgst": 46252.57,
+      "igst": 0.0,
+      "total_tax": 92505.14,
+      "total_amount": 606422.58
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/018",
+    "invoice_date": "2025-11-22",
+    "vendor": {
+      "gstin": "36AACCN9876F1Z0",
+      "name": "Narmada Impex",
+      "address": "Industrial Estate, Jeedimetla, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 32,
+        "unit_price": 4336.79,
+        "tax_rate": 18,
+        "taxable": 138777.28,
+        "cgst": 12489.96,
+        "sgst": 12489.96,
+        "igst": 0.0,
+        "total": 163757.2
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 26,
+        "unit_price": 1956.97,
+        "tax_rate": 18,
+        "taxable": 50881.22,
+        "cgst": 4579.31,
+        "sgst": 4579.31,
+        "igst": 0.0,
+        "total": 60039.84
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 38,
+        "unit_price": 4639.94,
+        "tax_rate": 5,
+        "taxable": 176317.72,
+        "cgst": 4407.94,
+        "sgst": 4407.94,
+        "igst": 0.0,
+        "total": 185133.6
+      }
+    ],
+    "e_way_bill_no": "EWB8667072205",
+    "tax_summary": {
+      "taxable": 365976.22,
+      "cgst": 21477.21,
+      "sgst": 21477.21,
+      "igst": 0.0,
+      "total_tax": 42954.42,
+      "total_amount": 408930.64
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/019",
+    "invoice_date": "2025-11-24",
+    "vendor": {
+      "gstin": "36AAECM2468H1ZD",
+      "name": "Kaveri Trading Co",
+      "address": "H.No 5-4-32, Secunderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 24,
+        "unit_price": 1030.5,
+        "tax_rate": 18,
+        "taxable": 24732.0,
+        "cgst": 2225.88,
+        "sgst": 2225.88,
+        "igst": 0.0,
+        "total": 29183.76
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 12,
+        "unit_price": 2937.98,
+        "tax_rate": 18,
+        "taxable": 35255.76,
+        "cgst": 3173.02,
+        "sgst": 3173.02,
+        "igst": 0.0,
+        "total": 41601.8
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 100,
+        "unit_price": 1636.66,
+        "tax_rate": 18,
+        "taxable": 163666.0,
+        "cgst": 14729.94,
+        "sgst": 14729.94,
+        "igst": 0.0,
+        "total": 193125.88
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 79,
+        "unit_price": 2436.26,
+        "tax_rate": 18,
+        "taxable": 192464.54,
+        "cgst": 17321.81,
+        "sgst": 17321.81,
+        "igst": 0.0,
+        "total": 227108.16
+      }
+    ],
+    "e_way_bill_no": "EWB3281169403",
+    "tax_summary": {
+      "taxable": 416118.3,
+      "cgst": 37450.65,
+      "sgst": 37450.65,
+      "igst": 0.0,
+      "total_tax": 74901.3,
+      "total_amount": 491019.6
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/020",
+    "invoice_date": "2025-12-05",
+    "vendor": {
+      "gstin": "36AAACV1234B1ZY",
+      "name": "Telangana Industrial Fasteners",
+      "address": "Plot 12, IDA Cherlapally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 13,
+        "unit_price": 3015.67,
+        "tax_rate": 18,
+        "taxable": 39203.71,
+        "cgst": 3528.33,
+        "sgst": 3528.33,
+        "igst": 0.0,
+        "total": 46260.37
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 56,
+        "unit_price": 687.44,
+        "tax_rate": 18,
+        "taxable": 38496.64,
+        "cgst": 3464.7,
+        "sgst": 3464.7,
+        "igst": 0.0,
+        "total": 45426.04
+      }
+    ],
+    "e_way_bill_no": "EWB3553440342",
+    "tax_summary": {
+      "taxable": 77700.35,
+      "cgst": 6993.03,
+      "sgst": 6993.03,
+      "igst": 0.0,
+      "total_tax": 13986.06,
+      "total_amount": 91686.41
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/021",
+    "invoice_date": "2025-10-11",
+    "vendor": {
+      "gstin": "36AAJCT6420N1ZW",
+      "name": "Telangana Tools & Dies",
+      "address": "Sanathnagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 38,
+        "unit_price": 1100.87,
+        "tax_rate": 12,
+        "taxable": 41833.06,
+        "cgst": 2509.98,
+        "sgst": 2509.98,
+        "igst": 0.0,
+        "total": 46853.02
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 35,
+        "unit_price": 1401.51,
+        "tax_rate": 12,
+        "taxable": 49052.85,
+        "cgst": 2943.17,
+        "sgst": 2943.17,
+        "igst": 0.0,
+        "total": 54939.19
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 90,
+        "unit_price": 3262.95,
+        "tax_rate": 18,
+        "taxable": 293665.5,
+        "cgst": 26429.9,
+        "sgst": 26429.9,
+        "igst": 0.0,
+        "total": 346525.3
+      }
+    ],
+    "e_way_bill_no": "EWB7258731893",
+    "tax_summary": {
+      "taxable": 384551.41,
+      "cgst": 31883.05,
+      "sgst": 31883.05,
+      "igst": 0.0,
+      "total_tax": 63766.1,
+      "total_amount": 448317.51
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/022",
+    "invoice_date": "2025-10-02",
+    "vendor": {
+      "gstin": "36AABCK5678D1ZG",
+      "name": "Kaveri Steel Supplies",
+      "address": "Sy No 89, Patancheru, Sangareddy"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 14,
+        "unit_price": 2734.41,
+        "tax_rate": 18,
+        "taxable": 38281.74,
+        "cgst": 3445.36,
+        "sgst": 3445.36,
+        "igst": 0.0,
+        "total": 45172.46
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 21,
+        "unit_price": 4672.97,
+        "tax_rate": 18,
+        "taxable": 98132.37,
+        "cgst": 8831.91,
+        "sgst": 8831.91,
+        "igst": 0.0,
+        "total": 115796.19
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 36,
+        "unit_price": 1910.68,
+        "tax_rate": 18,
+        "taxable": 68784.48,
+        "cgst": 6190.6,
+        "sgst": 6190.6,
+        "igst": 0.0,
+        "total": 81165.68
+      }
+    ],
+    "e_way_bill_no": "EWB5972484792",
+    "tax_summary": {
+      "taxable": 205198.59,
+      "cgst": 18467.87,
+      "sgst": 18467.87,
+      "igst": 0.0,
+      "total_tax": 36935.74,
+      "total_amount": 242134.33
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/023",
+    "invoice_date": "2025-12-30",
+    "vendor": {
+      "gstin": "36AAICS7531M1ZU",
+      "name": "Hyderabad Pneumatics",
+      "address": "Kukatpally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 90,
+        "unit_price": 4103.81,
+        "tax_rate": 18,
+        "taxable": 369342.9,
+        "cgst": 33240.86,
+        "sgst": 33240.86,
+        "igst": 0.0,
+        "total": 435824.62
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 89,
+        "unit_price": 607.57,
+        "tax_rate": 18,
+        "taxable": 54073.73,
+        "cgst": 4866.64,
+        "sgst": 4866.64,
+        "igst": 0.0,
+        "total": 63807.01
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 38,
+        "unit_price": 665.6,
+        "tax_rate": 18,
+        "taxable": 25292.8,
+        "cgst": 2276.35,
+        "sgst": 2276.35,
+        "igst": 0.0,
+        "total": 29845.5
+      }
+    ],
+    "e_way_bill_no": "EWB3376077463",
+    "tax_summary": {
+      "taxable": 448709.43,
+      "cgst": 40383.85,
+      "sgst": 40383.85,
+      "igst": 0.0,
+      "total_tax": 80767.7,
+      "total_amount": 529477.13
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/024",
+    "invoice_date": "2025-11-06",
+    "vendor": {
+      "gstin": "36AAECM2468H1ZD",
+      "name": "Kaveri Trading Co",
+      "address": "H.No 5-4-32, Secunderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 96,
+        "unit_price": 1780.11,
+        "tax_rate": 18,
+        "taxable": 170890.56,
+        "cgst": 15380.15,
+        "sgst": 15380.15,
+        "igst": 0.0,
+        "total": 201650.86
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 69,
+        "unit_price": 2493.81,
+        "tax_rate": 18,
+        "taxable": 172072.89,
+        "cgst": 15486.56,
+        "sgst": 15486.56,
+        "igst": 0.0,
+        "total": 203046.01
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 16,
+        "unit_price": 3207.99,
+        "tax_rate": 18,
+        "taxable": 51327.84,
+        "cgst": 4619.51,
+        "sgst": 4619.51,
+        "igst": 0.0,
+        "total": 60566.86
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 10,
+        "unit_price": 117.37,
+        "tax_rate": 18,
+        "taxable": 1173.7,
+        "cgst": 105.63,
+        "sgst": 105.63,
+        "igst": 0.0,
+        "total": 1384.96
+      }
+    ],
+    "e_way_bill_no": "EWB4311931853",
+    "tax_summary": {
+      "taxable": 395464.99,
+      "cgst": 35591.85,
+      "sgst": 35591.85,
+      "igst": 0.0,
+      "total_tax": 71183.7,
+      "total_amount": 466648.69
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/025",
+    "invoice_date": "2025-10-21",
+    "vendor": {
+      "gstin": "36AAECM2468H1ZD",
+      "name": "Kaveri Trading Co",
+      "address": "H.No 5-4-32, Secunderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 75,
+        "unit_price": 3557.77,
+        "tax_rate": 18,
+        "taxable": 266832.75,
+        "cgst": 24014.95,
+        "sgst": 24014.95,
+        "igst": 0.0,
+        "total": 314862.65
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 19,
+        "unit_price": 468.69,
+        "tax_rate": 18,
+        "taxable": 8905.11,
+        "cgst": 801.46,
+        "sgst": 801.46,
+        "igst": 0.0,
+        "total": 10508.03
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 74,
+        "unit_price": 276.54,
+        "tax_rate": 18,
+        "taxable": 20463.96,
+        "cgst": 1841.76,
+        "sgst": 1841.76,
+        "igst": 0.0,
+        "total": 24147.48
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 79,
+        "unit_price": 2807.37,
+        "tax_rate": 12,
+        "taxable": 221782.23,
+        "cgst": 13306.93,
+        "sgst": 13306.93,
+        "igst": 0.0,
+        "total": 248396.09
+      }
+    ],
+    "e_way_bill_no": "EWB2845919895",
+    "tax_summary": {
+      "taxable": 517984.05,
+      "cgst": 39965.1,
+      "sgst": 39965.1,
+      "igst": 0.0,
+      "total_tax": 79930.2,
+      "total_amount": 597914.25
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/026",
+    "invoice_date": "2025-11-09",
+    "vendor": {
+      "gstin": "36AAACV1234B1ZY",
+      "name": "Telangana Industrial Fasteners",
+      "address": "Plot 12, IDA Cherlapally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 50,
+        "unit_price": 1129.38,
+        "tax_rate": 18,
+        "taxable": 56469.0,
+        "cgst": 5082.21,
+        "sgst": 5082.21,
+        "igst": 0.0,
+        "total": 66633.42
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 90,
+        "unit_price": 603.69,
+        "tax_rate": 18,
+        "taxable": 54332.1,
+        "cgst": 4889.89,
+        "sgst": 4889.89,
+        "igst": 0.0,
+        "total": 64111.88
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 84,
+        "unit_price": 3772.44,
+        "tax_rate": 5,
+        "taxable": 316884.96,
+        "cgst": 7922.12,
+        "sgst": 7922.12,
+        "igst": 0.0,
+        "total": 332729.2
+      }
+    ],
+    "e_way_bill_no": "EWB2770791023",
+    "tax_summary": {
+      "taxable": 427686.06,
+      "cgst": 17894.22,
+      "sgst": 17894.22,
+      "igst": 0.0,
+      "total_tax": 35788.44,
+      "total_amount": 463474.5
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/027",
+    "invoice_date": "2025-11-12",
+    "vendor": {
+      "gstin": "36AACCN9876F1Z0",
+      "name": "Narmada Impex",
+      "address": "Industrial Estate, Jeedimetla, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 39,
+        "unit_price": 880.07,
+        "tax_rate": 18,
+        "taxable": 34322.73,
+        "cgst": 3089.05,
+        "sgst": 3089.05,
+        "igst": 0.0,
+        "total": 40500.83
+      },
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 53,
+        "unit_price": 4373.62,
+        "tax_rate": 18,
+        "taxable": 231801.86,
+        "cgst": 20862.17,
+        "sgst": 20862.17,
+        "igst": 0.0,
+        "total": 273526.2
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 33,
+        "unit_price": 1077.91,
+        "tax_rate": 18,
+        "taxable": 35571.03,
+        "cgst": 3201.39,
+        "sgst": 3201.39,
+        "igst": 0.0,
+        "total": 41973.81
+      }
+    ],
+    "e_way_bill_no": "EWB9239688178",
+    "tax_summary": {
+      "taxable": 301695.62,
+      "cgst": 27152.61,
+      "sgst": 27152.61,
+      "igst": 0.0,
+      "total_tax": 54305.22,
+      "total_amount": 356000.84
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/028",
+    "invoice_date": "2025-11-09",
+    "vendor": {
+      "gstin": "36AAFCP1357J1ZA",
+      "name": "Sri Venkateshwara Electricals",
+      "address": "Mallapur, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 8,
+        "unit_price": 3334.16,
+        "tax_rate": 18,
+        "taxable": 26673.28,
+        "cgst": 2400.6,
+        "sgst": 2400.6,
+        "igst": 0.0,
+        "total": 31474.48
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 47,
+        "unit_price": 1465.15,
+        "tax_rate": 5,
+        "taxable": 68862.05,
+        "cgst": 1721.55,
+        "sgst": 1721.55,
+        "igst": 0.0,
+        "total": 72305.15
+      }
+    ],
+    "e_way_bill_no": "EWB8616379926",
+    "tax_summary": {
+      "taxable": 95535.33,
+      "cgst": 4122.15,
+      "sgst": 4122.15,
+      "igst": 0.0,
+      "total_tax": 8244.3,
+      "total_amount": 103779.63
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/029",
+    "invoice_date": "2025-12-22",
+    "vendor": {
+      "gstin": "36AAFCP1357J1ZA",
+      "name": "Sri Venkateshwara Electricals",
+      "address": "Mallapur, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 91,
+        "unit_price": 4907.63,
+        "tax_rate": 5,
+        "taxable": 446594.33,
+        "cgst": 11164.86,
+        "sgst": 11164.86,
+        "igst": 0.0,
+        "total": 468924.05
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 8,
+        "unit_price": 665.17,
+        "tax_rate": 12,
+        "taxable": 5321.36,
+        "cgst": 319.28,
+        "sgst": 319.28,
+        "igst": 0.0,
+        "total": 5959.92
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 27,
+        "unit_price": 2944.89,
+        "tax_rate": 18,
+        "taxable": 79512.03,
+        "cgst": 7156.08,
+        "sgst": 7156.08,
+        "igst": 0.0,
+        "total": 93824.19
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 9,
+        "unit_price": 631.17,
+        "tax_rate": 18,
+        "taxable": 5680.53,
+        "cgst": 511.25,
+        "sgst": 511.25,
+        "igst": 0.0,
+        "total": 6703.03
+      }
+    ],
+    "e_way_bill_no": "EWB7161404428",
+    "tax_summary": {
+      "taxable": 537108.25,
+      "cgst": 19151.47,
+      "sgst": 19151.47,
+      "igst": 0.0,
+      "total_tax": 38302.94,
+      "total_amount": 575411.19
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/030",
+    "invoice_date": "2025-11-25",
+    "vendor": {
+      "gstin": "36AAFCP1357J1ZA",
+      "name": "Sri Venkateshwara Electricals",
+      "address": "Mallapur, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 54,
+        "unit_price": 4507.57,
+        "tax_rate": 18,
+        "taxable": 243408.78,
+        "cgst": 21906.79,
+        "sgst": 21906.79,
+        "igst": 0.0,
+        "total": 287222.36
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 37,
+        "unit_price": 317.49,
+        "tax_rate": 18,
+        "taxable": 11747.13,
+        "cgst": 1057.24,
+        "sgst": 1057.24,
+        "igst": 0.0,
+        "total": 13861.61
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 5,
+        "unit_price": 2647.61,
+        "tax_rate": 5,
+        "taxable": 13238.05,
+        "cgst": 330.95,
+        "sgst": 330.95,
+        "igst": 0.0,
+        "total": 13899.95
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 51,
+        "unit_price": 2213.36,
+        "tax_rate": 18,
+        "taxable": 112881.36,
+        "cgst": 10159.32,
+        "sgst": 10159.32,
+        "igst": 0.0,
+        "total": 133200.0
+      }
+    ],
+    "e_way_bill_no": "EWB9249648005",
+    "tax_summary": {
+      "taxable": 381275.32,
+      "cgst": 33454.3,
+      "sgst": 33454.3,
+      "igst": 0.0,
+      "total_tax": 66908.6,
+      "total_amount": 448183.92
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/031",
+    "invoice_date": "2025-11-10",
+    "vendor": {
+      "gstin": "36AAJCT6420N1ZW",
+      "name": "Telangana Tools & Dies",
+      "address": "Sanathnagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial fasteners - bolts & nuts",
+        "hs_code": "7318",
+        "quantity": 97,
+        "unit_price": 4510.23,
+        "tax_rate": 18,
+        "taxable": 437492.31,
+        "cgst": 39374.31,
+        "sgst": 39374.31,
+        "igst": 0.0,
+        "total": 516240.93
+      },
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 90,
+        "unit_price": 2101.13,
+        "tax_rate": 18,
+        "taxable": 189101.7,
+        "cgst": 17019.15,
+        "sgst": 17019.15,
+        "igst": 0.0,
+        "total": 223140.0
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 94,
+        "unit_price": 1548.71,
+        "tax_rate": 5,
+        "taxable": 145578.74,
+        "cgst": 3639.47,
+        "sgst": 3639.47,
+        "igst": 0.0,
+        "total": 152857.68
+      },
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 29,
+        "unit_price": 2160.19,
+        "tax_rate": 18,
+        "taxable": 62645.51,
+        "cgst": 5638.1,
+        "sgst": 5638.1,
+        "igst": 0.0,
+        "total": 73921.71
+      }
+    ],
+    "e_way_bill_no": "EWB9333798503",
+    "tax_summary": {
+      "taxable": 834818.26,
+      "cgst": 65671.03,
+      "sgst": 65671.03,
+      "igst": 0.0,
+      "total_tax": 131342.06,
+      "total_amount": 966160.32
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/032",
+    "invoice_date": "2025-12-18",
+    "vendor": {
+      "gstin": "36AACCN9876F1Z0",
+      "name": "Narmada Impex",
+      "address": "Industrial Estate, Jeedimetla, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "IT support services",
+        "hs_code": "9983",
+        "quantity": 56,
+        "unit_price": 2784.89,
+        "tax_rate": 18,
+        "taxable": 155953.84,
+        "cgst": 14035.85,
+        "sgst": 14035.85,
+        "igst": 0.0,
+        "total": 184025.54
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 43,
+        "unit_price": 1505.88,
+        "tax_rate": 18,
+        "taxable": 64752.84,
+        "cgst": 5827.76,
+        "sgst": 5827.76,
+        "igst": 0.0,
+        "total": 76408.36
+      },
+      {
+        "description": "Canteen rice supply",
+        "hs_code": "1006",
+        "quantity": 79,
+        "unit_price": 3072.64,
+        "tax_rate": 5,
+        "taxable": 242738.56,
+        "cgst": 6068.46,
+        "sgst": 6068.46,
+        "igst": 0.0,
+        "total": 254875.48
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 64,
+        "unit_price": 2264.75,
+        "tax_rate": 12,
+        "taxable": 144944.0,
+        "cgst": 8696.64,
+        "sgst": 8696.64,
+        "igst": 0.0,
+        "total": 162337.28
+      }
+    ],
+    "e_way_bill_no": "EWB3901796894",
+    "tax_summary": {
+      "taxable": 608389.24,
+      "cgst": 34628.71,
+      "sgst": 34628.71,
+      "igst": 0.0,
+      "total_tax": 69257.42,
+      "total_amount": 677646.66
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/033",
+    "invoice_date": "2025-11-30",
+    "vendor": {
+      "gstin": "36AAICS7531M1ZU",
+      "name": "Hyderabad Pneumatics",
+      "address": "Kukatpally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial PC / data logger",
+        "hs_code": "8471",
+        "quantity": 89,
+        "unit_price": 515.5,
+        "tax_rate": 18,
+        "taxable": 45879.5,
+        "cgst": 4129.15,
+        "sgst": 4129.15,
+        "igst": 0.0,
+        "total": 54137.8
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 16,
+        "unit_price": 4110.27,
+        "tax_rate": 12,
+        "taxable": 65764.32,
+        "cgst": 3945.86,
+        "sgst": 3945.86,
+        "igst": 0.0,
+        "total": 73656.04
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 91,
+        "unit_price": 1621.06,
+        "tax_rate": 18,
+        "taxable": 147516.46,
+        "cgst": 13276.48,
+        "sgst": 13276.48,
+        "igst": 0.0,
+        "total": 174069.42
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 23,
+        "unit_price": 219.68,
+        "tax_rate": 18,
+        "taxable": 5052.64,
+        "cgst": 454.74,
+        "sgst": 454.74,
+        "igst": 0.0,
+        "total": 5962.12
+      }
+    ],
+    "e_way_bill_no": "EWB5607762160",
+    "tax_summary": {
+      "taxable": 264212.92,
+      "cgst": 21806.23,
+      "sgst": 21806.23,
+      "igst": 0.0,
+      "total_tax": 43612.46,
+      "total_amount": 307825.38
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/034",
+    "invoice_date": "2025-12-20",
+    "vendor": {
+      "gstin": "36AAGCR9753K1ZP",
+      "name": "Prasad Hydraulics",
+      "address": "Balanagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 96,
+        "unit_price": 3512.14,
+        "tax_rate": 18,
+        "taxable": 337165.44,
+        "cgst": 30344.89,
+        "sgst": 30344.89,
+        "igst": 0.0,
+        "total": 397855.22
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 56,
+        "unit_price": 1295.52,
+        "tax_rate": 18,
+        "taxable": 72549.12,
+        "cgst": 6529.42,
+        "sgst": 6529.42,
+        "igst": 0.0,
+        "total": 85607.96
+      },
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 18,
+        "unit_price": 3914.26,
+        "tax_rate": 18,
+        "taxable": 70456.68,
+        "cgst": 6341.1,
+        "sgst": 6341.1,
+        "igst": 0.0,
+        "total": 83138.88
+      },
+      {
+        "description": "Power transformer / inverter",
+        "hs_code": "8504",
+        "quantity": 27,
+        "unit_price": 4040.14,
+        "tax_rate": 18,
+        "taxable": 109083.78,
+        "cgst": 9817.54,
+        "sgst": 9817.54,
+        "igst": 0.0,
+        "total": 128718.86
+      }
+    ],
+    "e_way_bill_no": "EWB2995226582",
+    "tax_summary": {
+      "taxable": 589255.02,
+      "cgst": 53032.95,
+      "sgst": 53032.95,
+      "igst": 0.0,
+      "total_tax": 106065.9,
+      "total_amount": 695320.92
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/035",
+    "invoice_date": "2025-11-01",
+    "vendor": {
+      "gstin": "36AAICS7531M1ZU",
+      "name": "Hyderabad Pneumatics",
+      "address": "Kukatpally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structural components",
+        "hs_code": "7308",
+        "quantity": 22,
+        "unit_price": 4026.94,
+        "tax_rate": 18,
+        "taxable": 88592.68,
+        "cgst": 7973.34,
+        "sgst": 7973.34,
+        "igst": 0.0,
+        "total": 104539.36
+      },
+      {
+        "description": "Industrial safety supplies",
+        "hs_code": "3004",
+        "quantity": 61,
+        "unit_price": 3102.0,
+        "tax_rate": 12,
+        "taxable": 189222.0,
+        "cgst": 11353.32,
+        "sgst": 11353.32,
+        "igst": 0.0,
+        "total": 211928.64
+      }
+    ],
+    "e_way_bill_no": "EWB7462972995",
+    "tax_summary": {
+      "taxable": 277814.68,
+      "cgst": 19326.66,
+      "sgst": 19326.66,
+      "igst": 0.0,
+      "total_tax": 38653.32,
+      "total_amount": 316468.0
+    },
+    "is_trap": false,
+    "trap_type": null
+  },
+  {
+    "invoice_number": "INV/25-26/900",
+    "invoice_date": "2025-10-15",
+    "vendor": {
+      "gstin": "36AADCV4321G1ZJ",
+      "name": "Vortex Alloys",
+      "address": "Phase III, IDA Balanagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AAECM2468H1ZD",
+      "name": "Kaveri Trading Co",
+      "address": "H.No 5-4-32, Secunderabad"
+    },
+    "line_items": [
+      {
+        "description": "Steel structures - circular leg 1",
+        "hs_code": "7308",
+        "quantity": 50,
+        "unit_price": 7300.0,
+        "tax_rate": 18,
+        "taxable": 365000.0,
+        "cgst": 32850.0,
+        "sgst": 32850.0,
+        "igst": 0.0,
+        "total": 430700.0
+      }
+    ],
+    "e_way_bill_no": null,
+    "tax_summary": {
+      "taxable": 365000.0,
+      "cgst": 32850.0,
+      "sgst": 32850.0,
+      "igst": 0.0,
+      "total_tax": 65700.0,
+      "total_amount": 430700.0
+    },
+    "is_trap": true,
+    "trap_type": "circular_trading"
+  },
+  {
+    "invoice_number": "INV/25-26/901",
+    "invoice_date": "2025-10-15",
+    "vendor": {
+      "gstin": "36AAECM2468H1ZD",
+      "name": "Kaveri Trading Co",
+      "address": "H.No 5-4-32, Secunderabad"
+    },
+    "recipient": {
+      "gstin": "36AACCN9876F1Z0",
+      "name": "Narmada Impex",
+      "address": "Industrial Estate, Jeedimetla, Hyderabad"
+    },
+    "line_items": [
+      {
+        "description": "Steel structures - circular leg 2",
+        "hs_code": "7308",
+        "quantity": 50,
+        "unit_price": 7300.0,
+        "tax_rate": 18,
+        "taxable": 365000.0,
+        "cgst": 32850.0,
+        "sgst": 32850.0,
+        "igst": 0.0,
+        "total": 430700.0
+      }
+    ],
+    "e_way_bill_no": null,
+    "tax_summary": {
+      "taxable": 365000.0,
+      "cgst": 32850.0,
+      "sgst": 32850.0,
+      "igst": 0.0,
+      "total_tax": 65700.0,
+      "total_amount": 430700.0
+    },
+    "is_trap": true,
+    "trap_type": "circular_trading"
+  },
+  {
+    "invoice_number": "INV/25-26/902",
+    "invoice_date": "2025-10-16",
+    "vendor": {
+      "gstin": "36AACCN9876F1Z0",
+      "name": "Narmada Impex",
+      "address": "Industrial Estate, Jeedimetla, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AADCV4321G1ZJ",
+      "name": "Vortex Alloys",
+      "address": "Phase III, IDA Balanagar, Hyderabad"
+    },
+    "line_items": [
+      {
+        "description": "Steel structures - circular leg 3",
+        "hs_code": "7308",
+        "quantity": 50,
+        "unit_price": 7300.0,
+        "tax_rate": 18,
+        "taxable": 365000.0,
+        "cgst": 32850.0,
+        "sgst": 32850.0,
+        "igst": 0.0,
+        "total": 430700.0
+      }
+    ],
+    "e_way_bill_no": null,
+    "tax_summary": {
+      "taxable": 365000.0,
+      "cgst": 32850.0,
+      "sgst": 32850.0,
+      "igst": 0.0,
+      "total_tax": 65700.0,
+      "total_amount": 430700.0
+    },
+    "is_trap": true,
+    "trap_type": "circular_trading"
+  },
+  {
+    "invoice_number": "INV/25-26/903",
+    "invoice_date": "2025-10-16",
+    "vendor": {
+      "gstin": "36AADCV4321G1ZJ",
+      "name": "Vortex Alloys",
+      "address": "Phase III, IDA Balanagar, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel structures - cross bill to Deccan",
+        "hs_code": "7308",
+        "quantity": 50,
+        "unit_price": 7300.0,
+        "tax_rate": 18,
+        "taxable": 365000.0,
+        "cgst": 32850.0,
+        "sgst": 32850.0,
+        "igst": 0.0,
+        "total": 430700.0
+      }
+    ],
+    "e_way_bill_no": null,
+    "tax_summary": {
+      "taxable": 365000.0,
+      "cgst": 32850.0,
+      "sgst": 32850.0,
+      "igst": 0.0,
+      "total_tax": 65700.0,
+      "total_amount": 430700.0
+    },
+    "is_trap": true,
+    "trap_type": "circular_trading"
+  },
+  {
+    "invoice_number": "INV/25-26/910",
+    "invoice_date": "2025-11-05",
+    "vendor": {
+      "gstin": "36AAMCV1111A1ZW",
+      "name": "MediCare Surgicals",
+      "address": "Ameerpet, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Medical/safety supplies - PPE kits",
+        "hs_code": "3004",
+        "quantity": 200,
+        "unit_price": 2000.0,
+        "tax_rate": 28,
+        "taxable": 400000.0,
+        "cgst": 56000.0,
+        "sgst": 56000.0,
+        "igst": 0.0,
+        "total": 512000.0
+      }
+    ],
+    "e_way_bill_no": "EWB7648059419",
+    "tax_summary": {
+      "taxable": 400000.0,
+      "cgst": 56000.0,
+      "sgst": 56000.0,
+      "igst": 0.0,
+      "total_tax": 112000.0,
+      "total_amount": 512000.0
+    },
+    "is_trap": true,
+    "trap_type": "hsn_overcharge_1"
+  },
+  {
+    "invoice_number": "INV/25-26/911",
+    "invoice_date": "2025-11-12",
+    "vendor": {
+      "gstin": "36AAGCV2222B1ZU",
+      "name": "Annapurna Grains",
+      "address": "Koti, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Bulk canteen grain - Basmati rice",
+        "hs_code": "1006",
+        "quantity": 5000,
+        "unit_price": 60.0,
+        "tax_rate": 18,
+        "taxable": 300000.0,
+        "cgst": 27000.0,
+        "sgst": 27000.0,
+        "igst": 0.0,
+        "total": 354000.0
+      }
+    ],
+    "e_way_bill_no": "EWB4853479481",
+    "tax_summary": {
+      "taxable": 300000.0,
+      "cgst": 27000.0,
+      "sgst": 27000.0,
+      "igst": 0.0,
+      "total_tax": 54000.0,
+      "total_amount": 354000.0
+    },
+    "is_trap": true,
+    "trap_type": "hsn_overcharge_2"
+  },
+  {
+    "invoice_number": "INV/25-26/920",
+    "invoice_date": "2025-10-20",
+    "vendor": {
+      "gstin": "36AAACV1234B1ZY",
+      "name": "Telangana Industrial Fasteners",
+      "address": "Plot 12, IDA Cherlapally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "High-tensile fasteners - Grade 8.8",
+        "hs_code": "7318",
+        "quantity": 10000,
+        "unit_price": 44.44,
+        "tax_rate": 18,
+        "taxable": 444444.44,
+        "cgst": 40000.0,
+        "sgst": 40000.0,
+        "igst": 0.0,
+        "total": 524444.44
+      }
+    ],
+    "e_way_bill_no": "EWB7333678472",
+    "tax_summary": {
+      "taxable": 444444.44,
+      "cgst": 40000.0,
+      "sgst": 40000.0,
+      "igst": 0.0,
+      "total_tax": 80000.0,
+      "total_amount": 524444.44
+    },
+    "is_trap": true,
+    "trap_type": "missing_gstr2b"
+  },
+  {
+    "invoice_number": "INV/25-26/921",
+    "invoice_date": "2025-10-22",
+    "vendor": {
+      "gstin": "36AAACV1234B1ZY",
+      "name": "Telangana Industrial Fasteners",
+      "address": "Plot 12, IDA Cherlapally, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Stainless steel fasteners - SS304",
+        "hs_code": "7318",
+        "quantity": 8000,
+        "unit_price": 44.44,
+        "tax_rate": 18,
+        "taxable": 355555.56,
+        "cgst": 32000.0,
+        "sgst": 32000.0,
+        "igst": 0.0,
+        "total": 419555.56
+      }
+    ],
+    "e_way_bill_no": "EWB8033702319",
+    "tax_summary": {
+      "taxable": 355555.56,
+      "cgst": 32000.0,
+      "sgst": 32000.0,
+      "igst": 0.0,
+      "total_tax": 64000.0,
+      "total_amount": 419555.56
+    },
+    "is_trap": true,
+    "trap_type": "missing_gstr2b"
+  },
+  {
+    "invoice_number": "INV/25-26/930",
+    "invoice_date": "2025-11-01",
+    "vendor": {
+      "gstin": "36AACCV9999C1ZQ",
+      "name": "Cancelled Steel Traders",
+      "address": "Old City, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Steel fabrication - cancelled vendor",
+        "hs_code": "7308",
+        "quantity": 100,
+        "unit_price": 4500.0,
+        "tax_rate": 18,
+        "taxable": 450000.0,
+        "cgst": 40500.0,
+        "sgst": 40500.0,
+        "igst": 0.0,
+        "total": 531000.0
+      }
+    ],
+    "e_way_bill_no": "EWB7533932947",
+    "tax_summary": {
+      "taxable": 450000.0,
+      "cgst": 40500.0,
+      "sgst": 40500.0,
+      "igst": 0.0,
+      "total_tax": 81000.0,
+      "total_amount": 531000.0
+    },
+    "is_trap": true,
+    "trap_type": "cancelled_gstin"
+  },
+  {
+    "invoice_number": "INV/25-26/940",
+    "invoice_date": "2025-12-10",
+    "vendor": {
+      "gstin": "36AASCV5555D1ZW",
+      "name": "Split Invoice Traders",
+      "address": "Begumpet, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial controller - Part A",
+        "hs_code": "8471",
+        "quantity": 2,
+        "unit_price": 20720.34,
+        "tax_rate": 18,
+        "taxable": 41440.68,
+        "cgst": 3729.66,
+        "sgst": 3729.66,
+        "igst": 0.0,
+        "total": 48900.0
+      }
+    ],
+    "e_way_bill_no": null,
+    "tax_summary": {
+      "taxable": 41440.68,
+      "cgst": 3729.66,
+      "sgst": 3729.66,
+      "igst": 0.0,
+      "total_tax": 7459.32,
+      "total_amount": 48900.0
+    },
+    "is_trap": true,
+    "trap_type": "split_invoice"
+  },
+  {
+    "invoice_number": "INV/25-26/941",
+    "invoice_date": "2025-12-10",
+    "vendor": {
+      "gstin": "36AASCV5555D1ZW",
+      "name": "Split Invoice Traders",
+      "address": "Begumpet, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Industrial controller - Part B",
+        "hs_code": "8471",
+        "quantity": 2,
+        "unit_price": 20847.46,
+        "tax_rate": 18,
+        "taxable": 41694.92,
+        "cgst": 3752.54,
+        "sgst": 3752.54,
+        "igst": 0.0,
+        "total": 49200.0
+      }
+    ],
+    "e_way_bill_no": null,
+    "tax_summary": {
+      "taxable": 41694.92,
+      "cgst": 3752.54,
+      "sgst": 3752.54,
+      "igst": 0.0,
+      "total_tax": 7505.08,
+      "total_amount": 49200.0
+    },
+    "is_trap": true,
+    "trap_type": "split_invoice"
+  },
+  {
+    "invoice_number": "INV/25-26/089",
+    "invoice_date": "2025-12-20",
+    "vendor": {
+      "gstin": "36AAFCV7777E1ZV",
+      "name": "Fuzzy Billers",
+      "address": "Somajiguda, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Transformer 500KVA - INV/25-26/089",
+        "hs_code": "8504",
+        "quantity": 1,
+        "unit_price": 94915.25,
+        "tax_rate": 18,
+        "taxable": 94915.25,
+        "cgst": 8542.37,
+        "sgst": 8542.37,
+        "igst": 0.0,
+        "total": 111999.99
+      }
+    ],
+    "e_way_bill_no": "EWB3691864041",
+    "tax_summary": {
+      "taxable": 94915.25,
+      "cgst": 8542.37,
+      "sgst": 8542.37,
+      "igst": 0.0,
+      "total_tax": 17084.74,
+      "total_amount": 111999.99
+    },
+    "is_trap": true,
+    "trap_type": "fuzzy_duplicate"
+  },
+  {
+    "invoice_number": "INV-2025-089",
+    "invoice_date": "2025-12-22",
+    "vendor": {
+      "gstin": "36AAFCV7777E1ZV",
+      "name": "Fuzzy Billers",
+      "address": "Somajiguda, Hyderabad"
+    },
+    "recipient": {
+      "gstin": "36AABCD4821M1ZL",
+      "name": "Deccan Precision Components Pvt Ltd",
+      "address": "Plot 45, IDA Nacharam, Hyderabad - 500076, Telangana"
+    },
+    "line_items": [
+      {
+        "description": "Transformer 500KVA - INV-2025-089",
+        "hs_code": "8504",
+        "quantity": 1,
+        "unit_price": 94915.25,
+        "tax_rate": 18,
+        "taxable": 94915.25,
+        "cgst": 8542.37,
+        "sgst": 8542.37,
+        "igst": 0.0,
+        "total": 111999.99
+      }
+    ],
+    "e_way_bill_no": "EWB6474354351",
+    "tax_summary": {
+      "taxable": 94915.25,
+      "cgst": 8542.37,
+      "sgst": 8542.37,
+      "igst": 0.0,
+      "total_tax": 17084.74,
+      "total_amount": 111999.99
+    },
+    "is_trap": true,
+    "trap_type": "fuzzy_duplicate"
+  }
+]
