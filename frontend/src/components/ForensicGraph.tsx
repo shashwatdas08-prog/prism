@@ -99,7 +99,7 @@ export function ForensicGraph({ payload, onFocusNode }: ForensicGraphProps) {
       name: n.name,
       node_type: n.node_type,
       gstin: n.gstin,
-      color: n.node_type === "company" ? "#0ea5e9" : "#64748b",
+      color: n.node_type === "company" ? 0x2563EB : 0x64748B,
       val: n.node_type === "company" ? 15 : 10,
       __id: i,
     })),
@@ -107,32 +107,32 @@ export function ForensicGraph({ payload, onFocusNode }: ForensicGraphProps) {
       source: idMap.get(e.source)!,
       target: idMap.get(e.target)!,
       edge_type: e.edge_type,
-      color: "#334155",
+      color: 0x334155,
       width: e.edge_type === "invoice" ? 1.5 : 1,
     })),
   }), [payload.nodes, payload.edges, idMap]);
 
   return (
-    <div className="rounded-xl bg-slate-900/60 border border-slate-700/50 p-4 h-[600px]">
+    <div className="rounded-2xl bg-white border border-card-border p-4 h-[600px]">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-slate-100">Financial Knowledge Graph</h3>
+        <h3 className="text-lg font-semibold text-slate-900">Financial Knowledge Graph</h3>
         <div className="flex items-center gap-2">
-          <label className="text-xs text-slate-400">Filter:</label>
+          <label className="text-xs text-slate-500">Filter:</label>
           <select
             value={filter}
             onChange={e => setFilter(e.target.value as any)}
-            className="rounded bg-slate-800 border border-slate-700 px-3 py-1 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="rounded-lg bg-white border border-card-border px-3 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cobalt-500"
           >
             <option value="all">All Entities</option>
             <option value="rings">Fraud Rings Only</option>
-            <option value="itc">ITC & Tax Leakage Only</option>
+            <option value="itc">Tax &amp; ITC Leakage Only</option>
           </select>
         </div>
       </div>
-      <div ref={containerRef} className="w-full h-[520px] rounded-lg bg-slate-900" style={{ width: "100%", height: "100%" }}>
+      <div ref={containerRef} className="w-full h-[520px] rounded-lg bg-graph-bg" style={{ width: "100%", height: "100%" }}>
         {ForceGraph2D && (
           <ForceGraph2D
-            graphData={graphData as any}
+            graphData={graphData}
             nodeId="id"
             nodeLabel="name"
             linkSource="source"
@@ -146,17 +146,17 @@ export function ForensicGraph({ payload, onFocusNode }: ForensicGraphProps) {
             nodeRelSize={4}
             enableNodeDrag={true}
             enablePointerInteraction={true}
-            backgroundColor="#0f172a"
+            backgroundColor="#FAFBFD"
             height={520}
             width={containerRef.current?.offsetWidth ?? 800}
-                      />
+            />
         )}
       </div>
       <div className="mt-3 text-xs text-slate-500 flex items-center gap-4 flex-wrap">
-        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-sky-500"></span> Company</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-cobalt-600"></span> Company</span>
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-slate-500"></span> Vendor</span>
-        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-rose-500"></span> Ring Node</span>
-        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-amber-400"></span> ITC Flag</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-crimson-500"></span> Ring Node</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-amber-500"></span> ITC Flag</span>
       </div>
     </div>
   );

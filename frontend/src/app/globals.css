@@ -1,37 +1,34 @@
-/* Tailwind imports and CSS reset */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /* Custom color variables for the PRISM FinTech aesthetic */
-:root {
-  --background: #F6F8FB;
-  --foreground: #0F172A;
-  --card: #FFFFFF;
-  --card-border: #E5E9F2;
-  --muted: #64748B;
-  --accent-cobalt: #2563EB;
-  --accent-emerald: #059669;
-  --accent-emerald-light: #ECFDF5;
-  --accent-amber: #D97706;
-  --accent-amber-light: #FFFBEB;
-  --accent-crimson: #DC2626;
-  --accent-crimson-light: #FEF2F2;
+@theme {
+  --color-background: #F6F8FB;
+  --color-foreground: #0F172A;
+  --color-card: #FFFFFF;
+  --color-card-border: #E5E9F2;
+  --color-muted: #64748B;
+  --color-accent-cobalt: #2563EB;
+  --color-accent-emerald: #059669;
+  --color-accent-emerald-light: #ECFDF5;
+  --color-accent-amber: #D97706;
+  --color-accent-amber-light: #FFFBEB;
+  --color-accent-crimson: #DC2626;
+  --color-accent-crimson-light: #FEF2F2;
 }
 
 /* Light mode colors */
 @media (prefers-color-scheme: light) {
   :root {
-    --background: #F6F8FB;
-    --foreground: #0F172A;
+    --color-background: #F6F8FB;
+    --color-foreground: #0F172A;
   }
 }
 
 /* Dark mode (optional, minimal) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0F172A;
-    --foreground: #F8FAFC;
+    --color-background: #0F172A;
+    --color-foreground: #F8FAFC;
   }
 }
 
@@ -51,14 +48,14 @@
 /* Body styling */
 body {
   font-family: 'Inter', 'system-ui', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: antialiased;
 }
 
 /* Custom focus ring */
 *:focus-visible {
-  outline: 2px solid var(--accent-cobalt);
+  outline: 2px solid var(--color-accent-cobalt);
   outline-offset: 2px;
 }

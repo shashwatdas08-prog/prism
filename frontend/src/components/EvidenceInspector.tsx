@@ -56,18 +56,34 @@ export function EvidenceInspector({ finding, onClose }: EvidenceInspectorProps) 
     height: (bbox[3] - bbox[1]) * scale.y,
   } : undefined;
 
+  const categoryLabels: Record<string, string> = {
+    circular_trading: "Circular Trading",
+    hsn_overcharge: "HSN Overcharge",
+    blocked_itc_missing_gstr2b: "Blocked ITC / Missing GSTR-2B",
+    cancelled_gstin: "Cancelled GSTIN",
+    split_invoice_evasion: "Split Invoice Evasion",
+    fuzzy_duplicate: "Fuzzy Duplicate",
+  };
+
+  const severityColor: Record<string, string> = {
+    critical: "bg-crimson-50 text-crimson-700 border-crimson-200",
+    high: "bg-amber-50 text-amber-700 border-amber-200",
+    medium: "bg-sky-50 text-sky-700 border-sky-200",
+    low: "bg-slate-50 text-slate-600 border-slate-200",
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div className="w-full max-w-5xl max-h-[90vh] rounded-xl bg-slate-900 border border-slate-700 overflow-hidden flex flex-col">
-        <div className="flex items-center justify-between border-b border-slate-700 p-4">
-          <h3 className="text-lg font-semibold">Evidence Inspector — {finding.finding_id}</h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-white text-2xl">×</button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="w-full max-w-5xl max-h-[90vh] rounded-2xl bg-white border border-card-border overflow-hidden flex flex-col">
+        <div className="flex items-center justify-between border-b border-card-border p-4">
+          <h3 className="text-lg font-semibold text-slate-900">Evidence Inspector — {finding.finding_id}</h3>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-700 text-2xl">×</button>
         </div>
         <div className="flex-1 overflow-auto p-4 space-y-4">
           <div className="grid lg:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium mb-2">Invoice Image with Bounding Box</h4>
-              <div className="relative bg-slate-800 rounded-lg overflow-hidden">
+              <h4 className="font-medium text-slate-900 mb-2">Invoice Image with Bounding Box</h4>
+              <div className="relative bg-slate-50 rounded-xl overflow-hidden">
                 <img
                   ref={imgRef}
                   src={imgSrc}
@@ -77,38 +93,40 @@ export function EvidenceInspector({ finding, onClose }: EvidenceInspectorProps) 
                 />
                 {hasBbox && imgLoaded && bboxStyle && (
                   <div
-                    className="absolute border-2 border-rose-500 bg-rose-500/10"
+                    className="absolute border-2 border-crimson-500 bg-crimson-500/10"
                     style={bboxStyle}
                   />
                 )}
               </div>
             </div>
             <div className="space-y-3">
-              <h4 className="font-medium">Audit Breakdown</h4>
+              <h4 className="font-semibold text-slate-900">Audit Breakdown</h4>
               <dl className="space-y-2 text-sm">
-                <dt className="text-slate-400">Category</dt>
-                <dd>{finding.category.replace(/_/g, " ")}</dd>
-                <dt className="text-slate-400">Severity</dt>
-                <dd className="capitalize">{finding.severity}</dd>
-                <dt className="text-slate-400">Recoverable</dt>
-                <dd className="font-bold text-emerald-400">
-                  {finding.recoverable_amount_inr > 0 ? formatINR(finding.recoverable_amount_inr) : "Compliance only"}
-                </dd>
-                <dt className="text-slate-400">Statutory Reference</dt>
-                <dd className="text-slate-300">{finding.statutory_reference}</dd>
-                <dt className="text-slate-400">Evidence Document</dt>
-                <dd className="font-mono text-xs">{finding.evidence_doc_id}</dd>
-                <dt className="text-slate-400">GSTIN Status</dt>
-                <dd className="text-slate-300">{finding.category === "cancelled_gstin" ? "CANCELLED (invoice dated after GSTIN cancellation)" : "ACTIVE"}</dd>
-                <dt className="text-slate-400">GSTR-2B Match</dt>
-                <dd className="text-slate-300">{finding.category === "blocked_itc_missing_gstr2b" ? "MISSING — vendor omitted from GSTR-2B" : "Present"}</dd>
-                <dt className="text-slate-400">Billed Rate vs Statutory</dt>
-                <dd className="text-slate-300">{finding.category === "hsn_overcharge" ? "Vendor billed higher than statutory HSN rate" : "N/A"}</dd>
+                <div className="grid grid-cols-2 gap-2">
+                  <dt className="text-slate-500">Category</dt>
+                  <dd className="font-medium text-slate-900">{categoryLabels[finding.category] || finding.category}</dd>
+                  <dt className="text-slate-500">Severity</dt>
+                  <dd className="font-medium capitalize text-slate-900">{finding.severity}</dd>
+                  <dt className="text-slate-500">Recoverable</dt>
+                  <dd className="font-bold text-emerald-700 tabular-nums">
+                    {finding.recoverable_amount_inr > 0 ? formatINR(finding.recoverable_amount_inr) : "Compliance only"}
+                  </dd>
+                  <dt className="text-slate-500">Statutory Reference</dt>
+                  <dd className="text-slate-700 text-sm">{finding.statutory_reference}</dd>
+                  <dt className="text-slate-500">Evidence Document</dt>
+                  <dd className="font-mono text-xs text-slate-700">{finding.evidence_doc_id}</dd>
+                  <dt className="text-slate-500">GSTIN Status</dt>
+                  <dd className="text-slate-700">{finding.category === "cancelled_gstin" ? "CANCELLED (invoice dated after GSTIN cancellation)" : "ACTIVE"}</dd>
+                  <dt className="text-slate-500">GSTR-2B Match</dt>
+                  <dd className="text-slate-700">{finding.category === "blocked_itc_missing_gstr2b" ? "MISSING — vendor omitted from GSTR-2B" : "Present"}</dd>
+                  <dt className="text-slate-500">Billed Rate vs Statutory</dt>
+                  <dd className="text-slate-700">{finding.category === "hsn_overcharge" ? "Vendor billed higher than statutory HSN rate" : "N/A"}</dd>
+                </div>
               </dl>
               <a
                 href={pdfUrl}
                 download
-                className="inline-flex items-center gap-2 mt-4 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500"
+                className="inline-flex items-center gap-2 mt-4 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 transition"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 Download Legal Debit Note (PDF)
