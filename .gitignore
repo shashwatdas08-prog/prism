@@ -1,22 +1,29 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-venv/
-.pytest_cache/
-
-# PRISM generated data (regenerate with generate_sample_data.py)
-backend/data/sample/images/
-backend/data/sample/notices/
-backend/data/sample/test_notice.pdf
-
-# Node
+# Dependencies
+.venv/
 node_modules/
 .next/
+/__tests__/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+env/
+direnv/
+
+# Docker
+.dockerignore
 
 # IDE
 .vscode/
 .idea/
 
-# Superpowers scratch
-.superpowers/
+# Environment variables
+.env.local
+.env.*.local
+.env.local.secret
+
+# Generated artifacts
+backend/data/sample/

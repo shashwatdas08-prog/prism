@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "frontend/next.config.ts",
+      "use": "@vercel/next-build"
+    }
+  ],
+  "routes": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://prism-backend-xxx.vercel.app/api/$1"
+    }
+  ],
+  "env": {
+    "NEXT_PUBLIC_API_URL": "https://prism-backend-xxx.vercel.app"
+  }
+}
