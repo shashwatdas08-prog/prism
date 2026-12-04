@@ -53,6 +53,80 @@ MIN_RING_MARGIN = 0.02  # ring invoices must stay within 2% of each other's valu
 
 
 # ============================================================================
+# EVIDENCE LOCATION (X-RAY BOUNDING BOXES)
+# ============================================================================
+
+_BBOX_CACHE: dict[str, dict[str, list[float]]] = {}
+
+
+def document_stem(invoice_number: str) -> str:
+    """Map an invoice number to its rendered-image/bbox file stem."""
+    return invoice_number.replace("/", "_").replace("\\", "_").replace("-", "_")
+
+
+def load_bbox_metadata(invoice_number: str) -> dict[str, list[float]]:
+    """Load per-field pixel bounding boxes for a rendered invoice image."""
+    key = document_stem(invoice_number)
+    if key in _BBOX_CACHE:
+        return _BBOX_CACHE[key]
+
+    path = IMAGES_DIR / f"{key}.png.json"
+    if not path.exists():
+        _BBOX_CACHE[key] = {}
+        return {}
+
+    with open(path, "r", encoding="utf-8") as handle:
+        data = json.load(handle)
+
+    bboxes = data.get("bboxes", {})
+    _BBOX_CACHE[key] = bboxes
+    return bboxes
+
+
+def bbox_for(invoice_number: str, *fields: str) -> list[float]:
+    """Return the first available bounding box for the given field names."""
+    bboxes = load_bbox_metadata(invoice_number)
+    for field in fields:
+        box = bboxes.get(field)
+        if box and len(box) == 4:
+            return [float(value) for value in box]
+    return []
+
+
+def bbox_union(invoice_number: str, *fields: str) -> list[float]:
+    """Return one box covering every available field, e.g. a whole table row."""
+    bboxes = load_bbox_metadata(invoice_number)
+    boxes = [
+        bboxes[field]
+        for field in fields
+        if bboxes.get(field) and len(bboxes[field]) == 4
+    ]
+    if not boxes:
+        return []
+    return [
+        float(min(box[0] for box in boxes)),
+        float(min(box[1] for box in boxes)),
+        float(max(box[2] for box in boxes)),
+        float(max(box[3] for box in boxes)),
+    ]
+
+
+def unique_recoverable(findings: list[ForensicFinding]) -> float:
+    """
+    Sum recoverable money without double-counting the same invoice.
+
+    A single invoice can raise two findings (e.g. a cancelled GSTIN that is also
+    missing from GSTR-2B). Both are real violations, but the rupee recovery is
+    the same money, so the invoice contributes its largest finding once.
+    """
+    by_document: dict[str, float] = {}
+    for finding in findings:
+        key = finding.evidence_doc_id
+        by_document[key] = max(by_document.get(key, 0.0), finding.recoverable_amount_inr)
+    return round(sum(by_document.values()), 2)
+
+
+# ============================================================================
 # ENTITY RESOLUTION
 # ============================================================================
 
@@ -377,9 +451,12 @@ def detect_circular_trading(graph: nx.MultiDiGraph) -> list[ForensicFinding]:
             severity="critical",
             category="circular_trading",
             recoverable_amount_inr=round(total_tax, 2),
+            billed_tax_inr=round(total_tax, 2),
+            legal_tax_inr=0.0,
+            exposure_inr=round(total_taxable, 2),
             involved_node_ids=involved_nodes,
             evidence_doc_id=evidence_doc,
-            evidence_bbox=[],
+            evidence_bbox=bbox_for(evidence_doc, "supplier_gstin", "header_amount", "total_amount"),
             statutory_reference="CGST Act s.16, 17(5); Circular Trading provisions",
             explanation=f"Circular trading ring detected among {len(cycle)} entities. "
                        f"₹{total_taxable:,.0f} circulated within {(max(dates)-min(dates)).total_seconds()/3600:.0f} hours "
@@ -449,14 +526,26 @@ def detect_itc_and_hsn_leakage(graph: nx.MultiDiGraph) -> list[ForensicFinding]:
                     overcharge = round(taxable * excess_rate / 100.0, 2)
 
                     finding_counter += 1
+                    billed_tax = round(taxable * billed_rate / 100.0, 2)
+                    legal_tax = round(taxable * statutory_rate / 100.0, 2)
                     findings.append(ForensicFinding(
                         finding_id=f"FND-HSN-{finding_counter:03d}",
                         severity="high",
                         category="hsn_overcharge",
                         recoverable_amount_inr=overcharge,
+                        billed_tax_inr=billed_tax,
+                        legal_tax_inr=legal_tax,
+                        exposure_inr=overcharge,
                         involved_node_ids=[u, deccan_id],
                         evidence_doc_id=inv_no,
-                        evidence_bbox=[],
+                        evidence_bbox=bbox_union(
+                            inv_no,
+                            f"line_{idx}_desc",
+                            f"line_{idx}_hsn",
+                            f"line_{idx}_rate",
+                            f"line_{idx}_taxpct",
+                            f"line_{idx}_amount",
+                        ),
                         statutory_reference=f"CGST Act s.12; HSN {hs_code} statutory rate {statutory_rate}% (Notification No. 1/2017-CT)",
                         explanation=f"Vendor {vendor_name} ({vendor_gstin}) billed GST at {billed_rate}% "
                                    f"on HSN {hs_code} ({statutory_entry['description']}), "
@@ -469,14 +558,18 @@ def detect_itc_and_hsn_leakage(graph: nx.MultiDiGraph) -> list[ForensicFinding]:
         # 2. Missing GSTR-2B (ITC claimed but not in GSTR-2B)
         if not data.get("gstr2b_matched", False) and data.get("tax_inr", 0) > 10000:
             finding_counter += 1
+            tax_inr = round(data.get("tax_inr", 0), 2)
             findings.append(ForensicFinding(
                 finding_id=f"FND-MIS-{finding_counter:03d}",
                 severity="high",
                 category="blocked_itc_missing_gstr2b",
-                recoverable_amount_inr=round(data.get("tax_inr", 0), 2),
+                recoverable_amount_inr=tax_inr,
+                billed_tax_inr=tax_inr,
+                legal_tax_inr=tax_inr,
+                exposure_inr=tax_inr,
                 involved_node_ids=[u, deccan_id],
                 evidence_doc_id=inv_no,
-                evidence_bbox=[],
+                evidence_bbox=bbox_for(inv_no, "total_amount", "header_amount", "header_taxpct"),
                 statutory_reference="CGST Act s.16(2)(aa); Rule 36(4) - ITC restriction for non-uploaded invoices",
                 explanation=f"Invoice {inv_no} from {vendor_name} ({vendor_gstin}) "
                            f"has tax of ₹{data.get('tax_inr', 0):,.2f} paid via bank transfer, "
@@ -494,14 +587,18 @@ def detect_itc_and_hsn_leakage(graph: nx.MultiDiGraph) -> list[ForensicFinding]:
             if inv_date >= cancel_date:  # Invoice on or after cancellation
                 days_after = (inv_date - cancel_date).days
                 finding_counter += 1
+                tax_inr = round(data.get("tax_inr", 0), 2)
                 findings.append(ForensicFinding(
                     finding_id=f"FND-CAN-{finding_counter:03d}",
                     severity="critical",
                     category="cancelled_gstin",
-                    recoverable_amount_inr=round(data.get("tax_inr", 0), 2),
+                    recoverable_amount_inr=tax_inr,
+                    billed_tax_inr=tax_inr,
+                    legal_tax_inr=tax_inr,
+                    exposure_inr=tax_inr,
                     involved_node_ids=[u, deccan_id],
                     evidence_doc_id=inv_no,
-                    evidence_bbox=[],
+                    evidence_bbox=bbox_for(inv_no, "supplier_gstin", "vendor_gstin", "header_amount"),
                     statutory_reference="CGST Act s.16(1) - ITC only on valid GSTIN; s.29 - Cancellation",
                     explanation=f"Invoice {inv_no} dated {inv_date.strftime('%d-%m-%Y')} from "
                                f"{vendor_name} ({vendor_gstin}) whose GSTIN was cancelled on "
@@ -520,14 +617,23 @@ def detect_itc_and_hsn_leakage(graph: nx.MultiDiGraph) -> list[ForensicFinding]:
                 statutory_entry = HSN_SLABS.get(prefix4)
             if statutory_entry and statutory_entry.get("blocked_u/s_17_5"):
                 finding_counter += 1
+                line_tax = round(li.get("cgst", 0) + li.get("sgst", 0) + li.get("igst", 0), 2)
                 findings.append(ForensicFinding(
                     finding_id=f"FND-BLK-{finding_counter:03d}",
                     severity="medium",
                     category="blocked_itc_missing_gstr2b",
-                    recoverable_amount_inr=round(li.get("cgst", 0) + li.get("sgst", 0) + li.get("igst", 0), 2),
+                    recoverable_amount_inr=line_tax,
+                    billed_tax_inr=line_tax,
+                    legal_tax_inr=line_tax,
+                    exposure_inr=line_tax,
                     involved_node_ids=[u, deccan_id],
                     evidence_doc_id=inv_no,
-                    evidence_bbox=[],
+                    evidence_bbox=bbox_union(
+                        inv_no,
+                        f"line_{idx}_desc",
+                        f"line_{idx}_hsn",
+                        f"line_{idx}_amount",
+                    ),
                     statutory_reference="CGST Act s.17(5)(a) - Blocked ITC for motor vehicles (HSN 8703)",
                     explanation=f"Invoice {inv_no} contains HSN {hs_code} ({statutory_entry['description']}) "
                                f"which has ITC blocked u/s 17(5). Tax of ₹{li.get('cgst',0)+li.get('sgst',0)+li.get('igst',0):,.2f} "
@@ -614,9 +720,12 @@ def detect_duplicates_and_splits(graph: nx.MultiDiGraph) -> list[ForensicFinding
                 severity="high",
                 category="fuzzy_duplicate",
                 recoverable_amount_inr=round(inv2["tax"], 2),  # Second invoice's tax is duplicate
+                billed_tax_inr=round(inv2["tax"], 2),
+                legal_tax_inr=0.0,
+                exposure_inr=round(inv2["tax"], 2),
                 involved_node_ids=[inv1["vendor_node"], deccan_id],
-                evidence_doc_id=f"{inv1['invoice_number']} / {inv2['invoice_number']}",
-                evidence_bbox=[],
+                evidence_doc_id=inv2["invoice_number"],
+                evidence_bbox=bbox_for(inv2["invoice_number"], "total_amount", "header_amount", "header_num"),
                 statutory_reference="CGST Act s.16 - Duplicate ITC claim; s.73/74 - Penalty for fraud",
                 explanation=f"Fuzzy duplicate invoices detected: '{inv1['invoice_number']}' "
                            f"({inv1['invoice_date'].strftime('%d-%m-%Y')}) and "
@@ -662,9 +771,12 @@ def detect_duplicates_and_splits(graph: nx.MultiDiGraph) -> list[ForensicFinding
                 severity="high",
                 category="split_invoice_evasion",
                 recoverable_amount_inr=0.0,  # Not a tax recovery, but compliance violation
+                billed_tax_inr=round(total_tax, 2),
+                legal_tax_inr=round(total_tax, 2),
+                exposure_inr=round(combined_total, 2),
                 involved_node_ids=[group[0]["vendor_node"], deccan_id],
-                evidence_doc_id=inv_nums,
-                evidence_bbox=[],
+                evidence_doc_id=group[0]["invoice_number"],
+                evidence_bbox=bbox_for(group[0]["invoice_number"], "total_amount", "header_amount", "header_num"),
                 statutory_reference="CGST Rule 138 - e-Way bill mandatory for consignment > ₹50,000",
                 explanation=f"Split invoice e-Way bill evasion: {len(group)} invoices on "
                            f"{inv_date.strftime('%d-%m-%Y')} from {vendor_name} ({vendor_gstin}) "
@@ -755,13 +867,24 @@ class ForensicEngine:
         total_taxable = sum(d.get("taxable_inr", 0) for _, _, d in self.graph.edges(data=True) if d.get("edge_type") == "invoice")
         total_tax = sum(d.get("tax_inr", 0) for _, _, d in self.graph.edges(data=True) if d.get("edge_type") == "invoice")
 
+        blocked_findings = [
+            f for f in self.findings
+            if f.category in ("blocked_itc_missing_gstr2b", "cancelled_gstin")
+        ]
+        circular_exposure = round(
+            sum(f.exposure_inr for f in self.findings if f.category == "circular_trading"), 2
+        )
+
         summary = SummaryKPIs(
             total_invoices=total_invoices,
             total_vendors=total_vendors,
             total_taxable_inr=round(total_taxable, 2),
             total_tax_inr=round(total_tax, 2),
             findings_count=len(self.findings),
-            total_recoverable_inr=round(sum(f.recoverable_amount_inr for f in self.findings), 2),
+            # Net of invoices that raise more than one finding for the same money.
+            total_recoverable_inr=unique_recoverable(self.findings),
+            circular_exposure_inr=circular_exposure,
+            blocked_itc_inr=unique_recoverable(blocked_findings),
             critical_findings=sum(1 for f in self.findings if f.severity == "critical"),
             high_findings=sum(1 for f in self.findings if f.severity == "high"),
         )

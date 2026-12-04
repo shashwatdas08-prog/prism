@@ -1,0 +1,22 @@
+# PRISM — UI & Design Craft Rules
+
+## Non-Negotiable Project Rules
+- Brand everything as **PRISM**.
+- Stack: Next.js 15 (App Router), TypeScript, Tailwind CSS v4, `react-force-graph-2d` (always loaded with `ssr: false`).
+- Zero paid external APIs. Never hardcode fake findings—all metrics, graph nodes, and traps must come dynamically from the FastAPI backend (`NEXT_PUBLIC_API_URL`).
+- Format all currency in Indian Rupees (`en-IN` locale, e.g., `₹14,60,000`) using `tabular-nums` so numbers align vertically.
+- Optimize for a cold hackathon judge: within **5 seconds** of opening the page, the value, total recoverable rupee leakage, and interactive fraud graph must be immediately obvious without instructions.
+
+## UI Craft & Visual Hierarchy (Emil Kowalski + Impeccable)
+- **Color Restraint:** Use a deep obsidian/slate dark theme (`#09090B` app canvas, `#111113` elevated cards, `1px solid #27272A` hairline borders). Never use loud gradients or rainbow clutter.
+- **Semantic Forensic Colors (Use Strictly for Data):**
+  - **Crimson (`#EF4444`):** High-severity traps (Circular trading rings, Cancelled GSTINs).
+  - **Amber (`#F59E0B`):** Tax leakage & compliance gaps (HSN rate overcharges, Missing GSTR-2B ITC, Split invoices, Fuzzy duplicates).
+  - **Emerald (`#10B981`):** Verified clean vendors and recoverable tax totals.
+- **Typography & Spacing:**
+  - Use generous internal card padding (`p-6`) and clean grid gaps (`gap-6`).
+  - Maintain strict typographic contrast: muted uppercase/small zinc labels (`text-zinc-400 text-xs uppercase tracking-wider`) above crisp, high-contrast white numbers (`text-zinc-50 font-semibold`).
+- **Micro-Interactions & Polish:**
+  - All drawers, modals, and hover states must use smooth `150ms`–`200ms` `ease-out` transitions.
+  - Add tactile press feedback (`active:scale-[0.98]`) on interactive buttons and filter pills.
+  - Ensure zero overlapping labels in the force graph and clean horizontal scrolling on tables for smaller screens.

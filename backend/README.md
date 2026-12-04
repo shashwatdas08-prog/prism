@@ -1,18 +1,12 @@
-# PRISM Backend
+---
+title: PRISM Forensic Engine
+emoji: 🔍
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
 
-Determinstic Financial Forensic & Tax Leakage Graph Engine
+# PRISM Forensic Engine
 
-## Setup
-
-```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-./venv/Scripts/activate  # Windows
-pip install -r requirements.txt
-```
-
-## Run
-
-```bash
-uvicorn app.main:app --reload
-```
+FastAPI backend for PRISM — deterministic financial forensic platform.

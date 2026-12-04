@@ -27,10 +27,10 @@ from reportlab.platypus import (
 
 from app.schemas import ForensicFinding
 
-PRISM_BLUE = colors.HexColor("#1e3a8a")
-PRISM_ACCENT = colors.HexColor("#dc2626")
-PRISM_GRAY = colors.HexColor("#6b7280")
-PRISM_LIGHT = colors.HexColor("#eff6ff")
+PRISM_BLUE = colors.HexColor("#0f766e")
+PRISM_ACCENT = colors.HexColor("#b42318")
+PRISM_GRAY = colors.HexColor("#5b6b82")
+PRISM_LIGHT = colors.HexColor("#f0fdfa")
 
 
 def format_inr(amount: float) -> str:
@@ -40,6 +40,7 @@ def format_inr(amount: float) -> str:
         int_part, dec_part = s.split(".")
     else:
         int_part, dec_part = s, "00"
+    int_part = int_part.replace(",", "")
     if len(int_part) > 3:
         last3 = int_part[-3:]
         rest = int_part[:-3]
@@ -51,6 +52,13 @@ def format_inr(amount: float) -> str:
             groups.insert(0, rest)
         int_part = ",".join(groups + [last3])
     return f"Rs. {int_part}.{dec_part}"
+
+
+def sanitize_text(text: str) -> str:
+    """Replace any Unicode rupee symbol with 'Rs. ' to prevent ReportLab black square rendering."""
+    if not text:
+        return ""
+    return text.replace("₹", "Rs. ").replace("\u20b9", "Rs. ")
 
 
 def generate_notice_pdf(finding: ForensicFinding, output_path: Path) -> Path:
@@ -127,15 +135,15 @@ def generate_notice_pdf(finding: ForensicFinding, output_path: Path) -> Path:
 
     # ===== STATUTORY BASIS =====
     story.append(Paragraph("2. Statutory Basis", style_h2))
-    story.append(Paragraph(finding.statutory_reference, style_body))
+    story.append(Paragraph(sanitize_text(finding.statutory_reference), style_body))
 
     # ===== FINDING DETAILS =====
     story.append(Paragraph("3. Finding Details", style_h2))
-    story.append(Paragraph(finding.explanation, style_body))
+    story.append(Paragraph(sanitize_text(finding.explanation), style_body))
 
     # ===== RECOMMENDED ACTION =====
     story.append(Paragraph("4. Recommended Action", style_h2))
-    story.append(Paragraph(finding.recommended_action, style_body))
+    story.append(Paragraph(sanitize_text(finding.recommended_action), style_body))
 
     # ===== ENTITIES INVOLVED =====
     story.append(Paragraph("5. Entities Involved", style_h2))

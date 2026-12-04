@@ -1,8 +1,8 @@
-// PRISM — TypeScript types matching the FastAPI backend payloads 1:1
-// Verified against live `GET /api/audit/sample` response.
+// PRISM — TypeScript types matching the FastAPI payloads 1:1.
+// Verified against `GET /api/audit/sample` and `POST /api/audit/upload`.
 
-export type NodeType = "company" | "vendor";
-export type EdgeType = "invoice" | "bank_transfer";
+export type NodeType = "company" | "vendor" | "customer" | "bank" | "registry";
+export type EdgeType = "invoice" | "bank_transfer" | "gstr2b_match" | "gstin_status";
 export type Severity = "critical" | "high" | "medium" | "low";
 export type FindingCategory =
   | "circular_trading"
@@ -52,6 +52,9 @@ export interface ForensicFinding {
   severity: Severity;
   category: FindingCategory;
   recoverable_amount_inr: number;
+  billed_tax_inr: number;
+  legal_tax_inr: number;
+  exposure_inr: number;
   involved_node_ids: string[];
   evidence_doc_id: string;
   evidence_bbox: number[];
@@ -67,6 +70,8 @@ export interface SummaryKPIs {
   total_tax_inr: number;
   findings_count: number;
   total_recoverable_inr: number;
+  circular_exposure_inr: number;
+  blocked_itc_inr: number;
   critical_findings: number;
   high_findings: number;
 }
@@ -76,4 +81,6 @@ export interface GraphPayload {
   edges: GraphEdge[];
   findings: ForensicFinding[];
   summary_kpis: SummaryKPIs;
+  dataset_label: string;
+  is_demo: boolean;
 }

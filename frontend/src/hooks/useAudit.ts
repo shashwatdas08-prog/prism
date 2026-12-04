@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useCallback, useState } from "react";
 import { fetchSampleAudit, uploadInvoices, type GraphPayload } from "@/lib/api";
 
 export function useAudit() {
@@ -27,14 +27,21 @@ export function useAudit() {
     try {
       const data = await uploadInvoices(files);
       setPayload(data);
+      return data;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
+      return null;
     } finally {
       setLoading(false);
     }
   }, []);
 
+  const applyPayload = useCallback((data: GraphPayload) => {
+    setPayload(data);
+    setError(null);
+  }, []);
+
   const refresh = useCallback(() => loadSample(), [loadSample]);
 
-  return { payload, loading, error, loadSample, uploadFiles, refresh };
+  return { payload, loading, error, loadSample, uploadFiles, applyPayload, refresh };
 }

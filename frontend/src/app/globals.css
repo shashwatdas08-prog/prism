@@ -1,61 +1,156 @@
 @import "tailwindcss";
 
-/* Custom color variables for the PRISM FinTech aesthetic */
+/*
+ * PRISM design tokens (redesigned: professional audit console, light mode)
+ */
 @theme {
-  --color-background: #F6F8FB;
-  --color-foreground: #0F172A;
-  --color-card: #FFFFFF;
-  --color-card-border: #E5E9F2;
-  --color-muted: #64748B;
-  --color-accent-cobalt: #2563EB;
-  --color-accent-emerald: #059669;
-  --color-accent-emerald-light: #ECFDF5;
-  --color-accent-amber: #D97706;
-  --color-accent-amber-light: #FFFBEB;
-  --color-accent-crimson: #DC2626;
-  --color-accent-crimson-light: #FEF2F2;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --color-canvas: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-muted: #64748b;
+
+  --color-line: #e6eaf0;
+  --color-line-strong: #d5dce6;
+
+  --color-brand: #0d6e66;
+  --color-brand-strong: #0a5650;
+  --color-brand-soft: #eef7f6;
+  --color-brand-line: #b8e4de;
+
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-danger-line: #fecdca;
+
+  --color-warning: #b45309;
+  --color-warning-soft: #fffbeb;
+  --color-warning-line: #fde68a;
+
+  --color-success: #067647;
+  --color-success-soft: #ecfdf3;
+  --color-success-line: #abefc6;
 }
 
-/* Light mode colors */
-@media (prefers-color-scheme: light) {
-  :root {
-    --color-background: #F6F8FB;
-    --color-foreground: #0F172A;
-  }
+html {
+  color-scheme: light;
 }
 
-/* Dark mode (optional, minimal) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #0F172A;
-    --color-foreground: #F8FAFC;
-  }
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
+::selection {
+  background: #ccfbf1;
+  color: #0a3d39;
+}
+
+/* Quiet, consistent scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
-::-webkit-scrollbar-track {
+*::-webkit-scrollbar-track {
   background: transparent;
 }
-::-webkit-scrollbar-thumb {
-  background-color: #CBD5E1;
-  border-radius: 4px;
+*::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
 }
 
-/* Body styling */
-body {
-  font-family: 'Inter', 'system-ui', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: antialiased;
-}
-
-/* Custom focus ring */
 *:focus-visible {
-  outline: 2px solid var(--color-accent-cobalt);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+@keyframes prism-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.progress-indeterminate {
+  animation: prism-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes prismShimmer {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(200%) rotate(25deg);
+  }
+}
+
+@keyframes prismPulse {
+  0%, 100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 1px rgba(20, 184, 166, 0.3));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(45, 212, 191, 0.6));
+  }
+}
+
+.animate-prism-shimmer {
+  animation: prismShimmer 2.5s ease-in-out infinite;
+}
+
+.animate-prism-pulse {
+  animation: prismPulse 3s ease-in-out infinite;
+}
+
+@keyframes prism-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: prism-fade-in 180ms ease-out both;
+}
+
+@keyframes prism-slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: prism-slide-in 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-indeterminate,
+  .animate-fade-in,
+  .animate-slide-in {
+    animation: none;
+  }
 }

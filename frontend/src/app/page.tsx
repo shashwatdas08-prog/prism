@@ -1,130 +1,438 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAudit } from "@/hooks/useAudit";
+import { Header } from "@/components/Header";
 import { KpiHeader } from "@/components/KpiHeader";
 import { ForensicGraph } from "@/components/ForensicGraph";
 import { FindingsFeed } from "@/components/FindingsFeed";
 import { EvidenceInspector } from "@/components/EvidenceInspector";
 import { UploadDrawer } from "@/components/UploadDrawer";
-import { formatINR } from "@/lib/format";
-import { SummaryKPIs, ForensicFinding, GraphPayload } from "@/types/api";
+import { CoverageChart, RecoveryChart } from "@/components/Charts";
+import { apiUrl } from "@/lib/api";
+import { formatNumber } from "@/lib/format";
+import { sortFindings } from "@/lib/findings";
+import type {
+  FindingCategory,
+  ForensicFinding,
+  GraphPayload,
+  Severity,
+} from "@/types/api";
 
-function Dashboard() {
-  const { payload, loading, error, loadSample, uploadFiles, refresh } = useAudit();
-  const [selectedFinding, setSelectedFinding] = useState<ForensicFinding | null>(null);
-  const [uploadDrawerOpen, setUploadDrawerOpen] = useState(false);
+const MAX_WIDTH = "mx-auto w-full max-w-[1440px] px-4 lg:px-8";
 
-  const handleUploaded = useCallback((newPayload: any) => {
-    // The upload endpoint returns a fresh GraphPayload
-    setUploadDrawerOpen(false);
-  }, []);
+export default function Home() {
+  const { payload, loading, error, loadSample, applyPayload } = useAudit();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [showWelcomeOverlay, setShowWelcomeOverlay] = useState(true);
+  const [category, setCategory] = useState<FindingCategory | "all">("all");
+  const [severity, setSeverity] = useState<Severity | "all">("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [toast, setToast] = useState<string | null>(null);
+  const [animationKey, setAnimationKey] = useState<number>(0);
+
+  // Removed automatic loadSample() on mount so app opens on initial landing/empty view
+  // until user triggers an audit ("Run demo" / "Run sample" or uploading invoices).
 
   useEffect(() => {
-    loadSample();
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 4200);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => {
+    if (!selectedId || !payload) return;
+    if (!payload.findings.some((finding) => finding.finding_id === selectedId)) {
+      setSelectedId(null);
+    }
+  }, [payload, selectedId]);
+
+  const selectedFinding = useMemo(
+    () => payload?.findings.find((finding) => finding.finding_id === selectedId) ?? null,
+    [payload, selectedId],
+  );
+
+  const filteredFindings = useMemo(() => {
+    if (!payload) return [];
+    let list = payload.findings;
+    
+    // Category & Severity filters
+    if (category !== "all") list = list.filter((finding) => finding.category === category);
+    if (severity !== "all") list = list.filter((finding) => finding.severity === severity);
+
+    // GSTIN / text search filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      list = list.filter((f) => {
+        const findingId = f.finding_id.toLowerCase();
+        const cat = f.category.toLowerCase();
+        const explanation = f.explanation.toLowerCase();
+        const action = f.recommended_action.toLowerCase();
+        const docId = f.evidence_doc_id.toLowerCase();
+        const stat = f.statutory_reference.toLowerCase();
+
+        // Also check if any involved node matches GSTIN or name
+        const involvedNodes = f.involved_node_ids
+          .map((id) => payload.nodes.find((n) => n.node_id === id))
+          .filter(Boolean);
+
+        const nodeMatch = involvedNodes.some(
+          (n) =>
+            (n?.gstin && n.gstin.toLowerCase().includes(q)) ||
+            (n?.name && n.name.toLowerCase().includes(q)) ||
+            n?.node_id.toLowerCase().includes(q),
+        );
+
+        return (
+          findingId.includes(q) ||
+          cat.includes(q) ||
+          explanation.includes(q) ||
+          action.includes(q) ||
+          docId.includes(q) ||
+          stat.includes(q) ||
+          nodeMatch
+        );
+      });
+    }
+
+    return sortFindings(list);
+  }, [payload, category, severity, searchQuery]);
+
+  const runSample = useCallback(async () => {
+    setSelectedId(null);
+    setCategory("all");
+    setSeverity("all");
+    setSearchQuery("");
+    setToast(null);
+    await loadSample();
+    setAnimationKey((prev) => prev + 1);
   }, [loadSample]);
 
-  if (!payload && !loading && error) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-background text-center px-4">
-        <div className="space-y-4">
-          <div className="text-crimson-500 text-4xl">⚠️</div>
-          <h2 className="text-2xl font-bold text-slate-900">Backend Unreachable</h2>
-          <p className="text-slate-500 max-w-md">
-            Could not load the sample audit. Ensure the FastAPI backend is running at
-            <code className="bg-slate-100 px-1.5 py-0.5 rounded text-cobalt-600">http://localhost:8000</code>
-          </p>
-          <button
-            onClick={loadSample}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-cobalt-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-500"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const isEmptyWorkspace = useMemo(() => {
+    if (!payload) return true;
+    return payload.nodes.length === 0 && payload.summary_kpis.total_invoices === 0 && payload.findings.length === 0;
+  }, [payload]);
 
-  if (loading && !payload) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-background">
-        <div className="space-y-4 text-center text-slate-500">
-          <div className="w-10 h-10 border-4 border-cobalt-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p>Loading PRISM forensic engine…</p>
-        </div>
-      </div>
-    );
-  }
+  const handleUploaded = useCallback(
+    (data: GraphPayload) => {
+      applyPayload(data);
+      setSelectedId(null);
+      setCategory("all");
+      setSeverity("all");
+      setSearchQuery("");
+      setAnimationKey((prev) => prev + 1);
+      setToast(
+        `Uploaded audit loaded — ${formatNumber(data.summary_kpis.total_invoices)} invoice${
+          data.summary_kpis.total_invoices === 1 ? "" : "s"
+        } analysed.`,
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    [applyPayload],
+  );
+
+  const handleSelect = useCallback((finding: ForensicFinding) => {
+    setSelectedId(finding.finding_id);
+  }, []);
+
+  const clearFilters = useCallback(() => {
+    setCategory("all");
+    setSeverity("all");
+    setSearchQuery("");
+  }, []);
+
+  const handleScrollTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   return (
-    <div className="min-h-screen bg-background text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-card-border bg-white/90 backdrop-blur-sm">
-        <div className="mx-auto max-w-7xl px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cobalt-600 to-cobalt-700 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+    <div className="min-h-screen bg-canvas relative">
+      {/* Onboarding Overlay */}
+      {showWelcomeOverlay && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 sm:p-6 backdrop-blur-sm">
+          <div className="w-full max-w-[520px] rounded-xl border border-line bg-surface p-6 shadow-xl sm:p-8">
+            <div className="flex items-start gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand text-white">
+                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l9 17H3L12 3z" />
+                  <path strokeLinecap="round" d="M12 3v17M8.2 16.2h7.6" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">PRISM</p>
+                <h1 className="mt-1 text-[22px] font-semibold leading-8 tracking-tight text-ink">
+                  Forensic GST &amp; ITC Intelligence
+                </h1>
+              </div>
             </div>
-            <span className="text-xl font-bold tracking-tight text-slate-900">PRISM</span>
-            <span className="text-xs font-medium text-slate-500 ml-1">Financial Forensics &amp; ITC Recovery</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 border card-border rounded-xl px-3 py-1">
-              <button className="text-sm font-medium text-slate-900 hover:text-cobalt-600 transition">Forensic Workbench</button>
-              <span className="w-px h-4 bg-card-border mx-2"></span>
-              <button className="text-sm font-medium text-slate-500 hover:text-slate-900 transition">Upload &amp; Audit</button>
-              <span className="w-px h-4 bg-card-border mx-2"></span>
-              <button className="text-sm font-medium text-slate-500 hover:text-slate-900 transition">Audit Ledger</button>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="hidden sm:block text-xs text-slate-500 bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">42 Docs · Q3 FY25-26</span>
+            <p className="mt-4 max-w-[44ch] text-sm leading-6 text-ink-soft">
+              Detect circular trading, mismatched ITC claims, blocked credits, and vendor tax discrepancies across your invoices with a deterministic audit trail.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button
-                onClick={refresh}
-                disabled={loading}
-                className="rounded-lg bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200 transition disabled:opacity-50"
+                type="button"
+                onClick={() => {
+                  setShowWelcomeOverlay(false);
+                  loadSample();
+                }}
+                className="inline-flex h-10 items-center justify-center rounded-md bg-brand px-4 text-[13px] font-semibold text-white transition hover:bg-brand-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                {loading ? "Loading…" : "Refresh Sample Audit"}
+                Run demo case (48 invoices)
               </button>
               <button
-                onClick={() => setUploadDrawerOpen(true)}
-                className="rounded-lg bg-cobalt-600 px-5 py-2 text-sm font-semibold text-white hover:bg-cobalt-500 transition"
+                type="button"
+                onClick={() => {
+                  setShowWelcomeOverlay(false);
+                  setUploadOpen(true);
+                }}
+                className="inline-flex h-10 items-center justify-center rounded-md border border-line-strong bg-surface px-4 text-[13px] font-medium text-ink transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                Run Sample MSME Audit
+                Upload your own bills
               </button>
             </div>
           </div>
         </div>
-      </header>
+      )}
+
+      <Header
+        payload={payload}
+        loading={loading}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onRunSample={runSample}
+        isEmptyWorkspace={isEmptyWorkspace}
+        onOpenUpload={() => setUploadOpen(true)}
+        onScrollTop={handleScrollTop}
+      />
 
       {payload && (
-        <main className="mx-auto max-w-7xl px-4 py-6 space-y-8">
-          <KpiHeader kpis={payload.summary_kpis} findings={payload.findings} />
+        <div
+          className={`border-b ${
+            isEmptyWorkspace
+              ? "border-line bg-surface-muted"
+              : payload.is_demo
+                ? "border-brand-line bg-brand-soft/60"
+                : "border-warning-line bg-warning-soft/60"
+          }`}
+        >
+          <div className={`${MAX_WIDTH} flex flex-wrap items-center gap-x-2 gap-y-2 py-2.5 text-xs leading-5`}>
+            <span
+              className={`font-medium ${
+                isEmptyWorkspace ? "text-ink" : payload.is_demo ? "text-brand-strong" : "text-warning"
+              }`}
+            >
+              {isEmptyWorkspace ? "Empty workspace" : payload.dataset_label}
+            </span>
+            <span className={isEmptyWorkspace ? "text-muted" : payload.is_demo ? "text-brand-strong/90" : "text-warning/90"}>
+              {isEmptyWorkspace
+                ? "No audit loaded. Run the sample dataset or upload invoices to begin."
+                : payload.is_demo
+                  ? "Synthetic Q3 FY25–26 invoices. Figures are computed from bundled source documents."
+                  : "Uploaded run: document extraction and statutory HSN checks only. GSTR-2B reconciliation, bank matching, and ring detection are not performed yet. Verify extracted amounts against source files."}
+            </span>
+            {isEmptyWorkspace && (
+              <button
+                type="button"
+                onClick={runSample}
+                className="ml-auto text-xs font-medium text-brand underline-offset-2 hover:text-brand-strong hover:underline"
+              >
+                Run sample →
+              </button>
+            )}
+            {!isEmptyWorkspace && !payload.is_demo && (
+              <button
+                type="button"
+                onClick={runSample}
+                className="ml-auto text-xs font-medium text-warning underline-offset-2 hover:underline"
+              >
+                Back to demo →
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
-          <div className="grid lg:grid-cols-3 gap-6">
-            <section className="lg:col-span-2 space-y-6">
-              <ForensicGraph payload={payload} onFocusNode={setSelectedFinding} />
-            </section>
-            <aside className="space-y-6">
-              <FindingsFeed findings={payload.findings} onSelect={setSelectedFinding} />
-            </aside>
+      {!payload && loading && <DashboardSkeleton />}
+
+      {!payload && !loading && error && (
+        <main className="flex min-h-[70vh] items-center justify-center px-4">
+          <div className="w-full max-w-md rounded-xl border border-line bg-surface p-6 text-center shadow-sm">
+            <span className="mx-auto grid h-11 w-11 place-items-center rounded-full border border-danger-line bg-danger-soft text-danger">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.3 4.6L2.7 18a1.5 1.5 0 001.3 2.2h16a1.5 1.5 0 001.3-2.2L13.7 4.6a1.5 1.5 0 00-2.6 0z" />
+              </svg>
+            </span>
+            <h1 className="mt-3 text-lg font-semibold text-ink">Backend unreachable</h1>
+            <p className="mt-1 text-sm leading-6 text-muted">
+              Start the FastAPI server, then retry. The dashboard needs it to run the forensic
+              engine and serve invoice images.
+            </p>
+            <code className="mt-3 block rounded-md border border-line bg-surface-muted px-2 py-1.5 text-[11px] text-ink-soft">
+              {apiUrl("")}
+            </code>
+            <button
+              type="button"
+              onClick={runSample}
+              className="mt-4 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong"
+            >
+              Retry
+            </button>
           </div>
         </main>
       )}
 
-      {selectedFinding && (
-        <EvidenceInspector finding={selectedFinding} onClose={() => setSelectedFinding(null)} />
+      {!payload && !loading && !error && (
+        <main className="flex min-h-[70vh] items-center justify-center px-4">
+          <div className="w-full max-w-md rounded-xl border border-line bg-surface p-6 text-center shadow-sm">
+            <h1 className="text-lg font-semibold text-ink">No audit loaded</h1>
+            <p className="mt-1 text-sm leading-6 text-muted">
+              Run the bundled sample to see the full forensic graph, or upload your own invoices.
+            </p>
+            <div className="mt-4 flex justify-center gap-2">
+              <button
+                type="button"
+                onClick={runSample}
+                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong"
+              >
+                Run sample audit
+              </button>
+              <button
+                type="button"
+                onClick={() => setUploadOpen(true)}
+                className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-surface-muted"
+              >
+                Upload invoices
+              </button>
+            </div>
+          </div>
+        </main>
       )}
-      <UploadDrawer open={uploadDrawerOpen} onClose={() => setUploadDrawerOpen(false)} onUploaded={handleUploaded} />
+
+      {payload && (
+        <main className={`${MAX_WIDTH} space-y-4 py-5`}>
+          {error && (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center gap-2 rounded-lg border border-danger-line bg-danger-soft px-3 py-2 text-xs text-danger"
+            >
+              <span className="font-semibold">Refresh failed:</span>
+              <span>{error}</span>
+              <button
+                type="button"
+                onClick={runSample}
+                className="ml-auto font-semibold underline underline-offset-2"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
+          {searchQuery && (
+            <div className="flex items-center justify-between rounded-lg border border-brand-line bg-brand-soft px-3 py-2 text-xs text-brand-strong">
+              <span>
+                Filtering findings by query: <strong className="font-semibold">&ldquo;{searchQuery}&rdquo;</strong> ({filteredFindings.length} result{filteredFindings.length === 1 ? "" : "s"} found)
+              </span>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="font-semibold underline underline-offset-2 hover:text-ink"
+              >
+                Clear search
+              </button>
+            </div>
+          )}
+
+          <KpiHeader
+            kpis={payload.summary_kpis}
+            findings={payload.findings}
+            isDemo={payload.is_demo}
+          />
+
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            <div className="space-y-4 xl:col-span-2">
+              <ForensicGraph
+                payload={payload}
+                selectedFinding={selectedFinding}
+                onSelectFinding={handleSelect}
+                onRunSample={() => {}}
+                onOpenUpload={() => {}}
+              />
+              <div className="grid gap-4 md:grid-cols-2">
+                <RecoveryChart findings={payload.findings} />
+                <CoverageChart findings={payload.findings} kpis={payload.summary_kpis} />
+              </div>
+            </div>
+
+            <div className="xl:col-span-1">
+              <div className="xl:sticky xl:top-[76px]">
+                <FindingsFeed
+                  findings={filteredFindings}
+                  allFindings={payload.findings}
+                  selectedFinding={selectedFinding}
+                  category={category}
+                  severity={severity}
+                  onCategoryChange={setCategory}
+                  onSeverityChange={setSeverity}
+                  onClearFilters={clearFilters}
+                  onSelect={handleSelect}
+                />
+              </div>
+            </div>
+          </div>
+        </main>
+      )}
+
+      <footer className={`${MAX_WIDTH} pb-8 pt-2 text-[11px] text-muted`}>
+        PRISM · deterministic forensic engine · every amount is computed, not estimated.
+      </footer>
+
+      <EvidenceInspector
+        finding={selectedFinding}
+        findings={payload?.findings ?? []}
+        onClose={() => setSelectedId(null)}
+        onSelect={handleSelect}
+      />
+
+      <UploadDrawer
+        open={uploadOpen}
+        onClose={() => setUploadOpen(false)}
+        onUploaded={handleUploaded}
+      />
+
+      {toast && (
+        <div
+          role="status"
+          className="animate-fade-in fixed bottom-4 left-1/2 z-40 max-w-[92vw] -translate-x-1/2 rounded-lg border border-brand-line bg-surface px-4 py-2.5 text-xs font-medium text-ink shadow-lg"
+        >
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
 
-export default function Home() {
+function DashboardSkeleton() {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-background antialiased">
-        <Dashboard />
-      </body>
-    </html>
+    <main className={`${MAX_WIDTH} space-y-4 py-5`} aria-label="Loading audit">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[0, 1, 2, 3].map((item) => (
+          <div
+            key={item}
+            className="h-[118px] animate-pulse rounded-xl border border-line bg-surface"
+          />
+        ))}
+      </div>
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="space-y-4 xl:col-span-2">
+          <div className="h-[520px] animate-pulse rounded-xl border border-line bg-surface" />
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="h-[228px] animate-pulse rounded-xl border border-line bg-surface" />
+            <div className="h-[228px] animate-pulse rounded-xl border border-line bg-surface" />
+          </div>
+        </div>
+        <div className="h-[520px] animate-pulse rounded-xl border border-line bg-surface xl:col-span-1" />
+      </div>
+    </main>
   );
 }

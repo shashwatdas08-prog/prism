@@ -121,7 +121,7 @@ class LineItem(BaseModel):
 
 
 class ExtractedDocument(BaseModel):
-    """OCR-extracted invoice/document data."""
+    """Uploaded invoice/document data."""
     doc_id: str = Field(..., description="Unique document identifier")
     doc_type: Literal["invoice", "gstr2b", "bank_statement", "gstin_registry"] = "invoice"
     source_file: str = Field(..., description="Original filename")
@@ -164,6 +164,9 @@ class ForensicFinding(BaseModel):
         "fuzzy_duplicate",
     ]
     recoverable_amount_inr: float = Field(..., ge=0, description="Exact rupee recovery amount")
+    billed_tax_inr: float = Field(default=0, ge=0, description="Tax the vendor charged")
+    legal_tax_inr: float = Field(default=0, ge=0, description="Tax legally due under the statutory rate")
+    exposure_inr: float = Field(default=0, ge=0, description="Money exposed (e.g. value circulating in a ring)")
     involved_node_ids: list[str] = Field(..., description="Entity nodes in the graph")
     evidence_doc_id: str = Field(..., description="Source document ID")
     evidence_bbox: list[float] = Field(default_factory=list, description="Pixel coordinates for UI highlight")
@@ -207,6 +210,8 @@ class SummaryKPIs(BaseModel):
     total_tax_inr: float = 0
     findings_count: int = 0
     total_recoverable_inr: float = 0
+    circular_exposure_inr: float = 0
+    blocked_itc_inr: float = 0
     critical_findings: int = 0
     high_findings: int = 0
 
@@ -217,6 +222,8 @@ class GraphPayload(BaseModel):
     edges: list[GraphEdge] = Field(default_factory=list)
     findings: list[ForensicFinding] = Field(default_factory=list)
     summary_kpis: SummaryKPIs = Field(default_factory=SummaryKPIs)
+    dataset_label: str = Field(default="Demo case", description="Human-readable label for the loaded dataset")
+    is_demo: bool = Field(default=True, description="True when the built-in synthetic dataset is loaded")
 
 
 # Exports

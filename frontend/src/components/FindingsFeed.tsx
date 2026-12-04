@@ -1,71 +1,252 @@
 "use client";
 
-import { ForensicFinding } from "@/types/api";
-import { formatINR } from "@/lib/format";
+import type { FindingCategory, ForensicFinding, Severity } from "@/types/api";
+import { formatINR2, formatINRCompact } from "@/lib/format";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_SHORT,
+  SEVERITY_CHIP,
+  SEVERITY_DOT,
+  SEVERITY_LABELS,
+  countByCategory,
+  findingsPerDocument,
+} from "@/lib/findings";
 
 interface FindingsFeedProps {
   findings: ForensicFinding[];
+  allFindings: ForensicFinding[];
+  selectedFinding: ForensicFinding | null;
+  category: FindingCategory | "all";
+  severity: Severity | "all";
+  onCategoryChange: (category: FindingCategory | "all") => void;
+  onSeverityChange: (severity: Severity | "all") => void;
+  onClearFilters: () => void;
   onSelect: (finding: ForensicFinding) => void;
 }
 
-const severityColor: Record<string, string> = {
-  critical: "bg-crimson-50 text-crimson-700 border-crimson-200",
-  high: "bg-amber-50 text-amber-700 border-amber-200",
-  medium: "bg-sky-50 text-sky-700 border-sky-200",
-  low: "bg-slate-50 text-slate-600 border-slate-200",
-};
+const SEVERITIES: Severity[] = ["critical", "high", "medium", "low"];
 
-const categoryLabel: Record<string, string> = {
-  circular_trading: "Circular Trading",
-  hsn_overcharge: "HSN Overcharge",
-  blocked_itc_missing_gstr2b: "Blocked ITC / Missing GSTR-2B",
-  cancelled_gstin: "Cancelled GSTIN",
-  split_invoice_evasion: "Split Invoice Evasion",
-  fuzzy_duplicate: "Fuzzy Duplicate",
-};
+export function FindingsFeed({
+  findings,
+  allFindings,
+  selectedFinding,
+  category,
+  severity,
+  onCategoryChange,
+  onSeverityChange,
+  onClearFilters,
+  onSelect,
+}: FindingsFeedProps) {
+  const counts = countByCategory(allFindings);
+  const perDocument = findingsPerDocument(allFindings);
+  const selectedIsHidden =
+    selectedFinding !== null &&
+    !findings.some((finding) => finding.finding_id === selectedFinding.finding_id);
+  const hasFilters = category !== "all" || severity !== "all";
 
-export function FindingsFeed({ findings, onSelect }: FindingsFeedProps) {
   return (
-    <div className="space-y-3">
-      <h3 className="text-lg font-semibold text-slate-900 mb-2">Forensic Findings ({findings.length})</h3>
-      <div className="space-y-2 max-h-[500px] overflow-y-auto">
-        {findings
-          .sort((a, b) => b.recoverable_amount_inr - a.recoverable_amount_inr)
-          .map(finding => (
+    <section className="flex max-h-none flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.04)] xl:max-h-[calc(100vh-88px)]">
+      <div className="border-b border-line p-5">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-ink">Findings</h2>
+          <span className="rounded-full border border-line bg-surface-muted px-2 py-0.5 text-[11px] tabular-nums text-muted">
+            {findings.length} of {allFindings.length}
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-muted">
+          Sorted by severity, then by money at risk.
+        </p>
+
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter by risk type">
+          <FilterChip
+            active={category === "all"}
+            onClick={() => onCategoryChange("all")}
+            label="All"
+            count={allFindings.length}
+          />
+          {(Object.keys(CATEGORY_LABELS) as FindingCategory[])
+            .filter((key) => counts[key] > 0)
+            .map((key) => (
+              <FilterChip
+                key={key}
+                active={category === key}
+                onClick={() => onCategoryChange(key)}
+                label={CATEGORY_SHORT[key]}
+                title={CATEGORY_LABELS[key]}
+                count={counts[key]}
+              />
+            ))}
+        </div>
+
+        <div className="mt-2.5 flex items-center gap-2">
+          <label htmlFor="severity-filter" className="text-[11px] font-medium text-muted">
+            Severity
+          </label>
+          <select
+            id="severity-filter"
+            value={severity}
+            onChange={(event) => onSeverityChange(event.target.value as Severity | "all")}
+            className="rounded-md border border-line bg-surface px-2 py-1 text-xs text-ink-soft"
+          >
+            <option value="all">All severities</option>
+            {SEVERITIES.map((value) => (
+              <option key={value} value={value}>
+                {SEVERITY_LABELS[value]}
+              </option>
+            ))}
+          </select>
+          {hasFilters && (
             <button
-              key={finding.finding_id}
-              onClick={() => onSelect(finding)}
-              className={`w-full text-left rounded-xl border p-4 transition ${severityColor[finding.severity]} hover:border-opacity-50 hover:bg-opacity-30`}
+              type="button"
+              onClick={onClearFilters}
+              className="ml-auto text-[11px] font-medium text-brand hover:text-brand-strong"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-mono text-slate-400">{finding.finding_id}</span>
-                    <span className="text-xs font-medium text-slate-700 uppercase tracking-wider">{categoryLabel[finding.category] || finding.category}</span>
-                  </div>
-                  <p className="text-sm text-slate-600 line-clamp-2">{finding.explanation}</p>
-                  <div className="flex items-center gap-2 mt-2 text-xs text-slate-500">
-                    <span>📄 {finding.evidence_doc_id}</span>
-                    <span className="text-xs font-medium uppercase">{finding.severity}</span>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-lg font-bold tabular-nums text-slate-900">{finding.recoverable_amount_inr > 0 ? `₹${finding.recoverable_amount_inr.toLocaleString("en-IN")}` : "Compliance"}</div>
-                  <div className="text-xs text-slate-500 capitalize">{finding.severity}</div>
-                </div>
-              </div>
+              Clear filters
             </button>
-          ))}
-        {findings.length === 0 && (
-          <div className="text-center py-12 text-slate-400">
-            <svg className="w-12 h-12 mx-auto text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <p className="text-slate-500">No findings — clean audit</p>
+          )}
+        </div>
+      </div>
+
+      <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2">
+        {selectedIsHidden && selectedFinding && (
+          <div className="rounded-lg border border-warning-line bg-warning-soft p-3 text-xs text-warning">
+            <p className="font-medium">The selected finding is hidden by this filter.</p>
+            <button
+              type="button"
+              onClick={onClearFilters}
+              className="mt-1 underline underline-offset-2"
+            >
+              Clear filters to show {selectedFinding.finding_id}
+            </button>
           </div>
         )}
+
+        {allFindings.length === 0 ? (
+          <div className="px-4 py-14 text-center">
+            <p className="text-sm font-medium text-ink">No findings in this audit</p>
+            <p className="mt-1 text-xs leading-5 text-muted">
+              The checks that ran did not flag any invoice. For uploads, only document extraction and
+              HSN rate checks run, so this is not a full GST compliance clearance.
+            </p>
+          </div>
+        ) : findings.length === 0 ? (
+          <div className="px-4 py-14 text-center">
+            <p className="text-sm font-medium text-ink">No findings match</p>
+            <p className="mt-1 text-xs text-muted">
+              Try a different risk type or severity.
+            </p>
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={onClearFilters}
+                className="mt-3 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink-soft hover:bg-surface-muted"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+        ) : (
+          findings.map((finding) => {
+            const isSelected = selectedFinding?.finding_id === finding.finding_id;
+            const sameDocument = perDocument.get(finding.evidence_doc_id) ?? 1;
+            return (
+              <button
+                key={finding.finding_id}
+                type="button"
+                onClick={() => onSelect(finding)}
+                aria-pressed={isSelected}
+                className={`w-full rounded-lg border p-3 text-left transition ${
+                  isSelected
+                    ? "border-brand bg-brand-soft/60 ring-1 ring-brand"
+                    : "border-line bg-surface hover:border-line-strong hover:bg-surface-muted"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${SEVERITY_CHIP[finding.severity]}`}
+                      >
+                        <span
+                          className={`h-1 w-1 rounded-full ${SEVERITY_DOT[finding.severity]}`}
+                          aria-hidden="true"
+                        />
+                        {SEVERITY_LABELS[finding.severity]}
+                      </span>
+                      <span className="text-[11px] font-medium text-ink-soft">
+                        {CATEGORY_LABELS[finding.category]}
+                      </span>
+                    </div>
+
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-ink-soft">
+                      {finding.explanation}
+                    </p>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] text-muted">
+                      <span className="font-mono">{finding.evidence_doc_id}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{finding.finding_id}</span>
+                      {sameDocument > 1 && (
+                        <span className="rounded bg-warning-soft px-1.5 py-0.5 font-medium text-warning">
+                          {sameDocument} findings on this invoice
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="shrink-0 text-right">
+                    <div
+                      className={`text-sm font-semibold tabular-nums ${
+                        finding.recoverable_amount_inr > 0 ? "text-ink" : "text-warning"
+                      }`}
+                    >
+                      {finding.recoverable_amount_inr > 0
+                        ? formatINR2(finding.recoverable_amount_inr)
+                        : "Compliance"}
+                    </div>
+                    {finding.billed_tax_inr > 0 && (
+                      <div className="mt-0.5 text-[10px] tabular-nums text-muted">
+                        billed {formatINRCompact(finding.billed_tax_inr)}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </button>
+            );
+          })
+        )}
       </div>
-    </div>
+    </section>
+  );
+}
+
+function FilterChip({
+  active,
+  onClick,
+  label,
+  title,
+  count,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+  title?: string;
+  count: number;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={title}
+      aria-pressed={active}
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+        active
+          ? "border-brand bg-brand-soft text-brand-strong"
+          : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink"
+      }`}
+    >
+      {label}
+      <span className="tabular-nums opacity-60">{count}</span>
+    </button>
   );
 }

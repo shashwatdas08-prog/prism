@@ -1,89 +1,128 @@
 "use client";
 
-import { SummaryKPIs, ForensicFinding } from "@/types/api";
-import { formatINR } from "@/lib/format";
+import type { ForensicFinding, SummaryKPIs } from "@/types/api";
+import { formatINR, formatNumber } from "@/lib/format";
+import { uniqueDocuments } from "@/lib/findings";
+import { AnimatedNumber } from "@/components/AnimatedNumber";
 
 interface KpiHeaderProps {
   kpis: SummaryKPIs;
   findings: ForensicFinding[];
+  isDemo: boolean;
+  animationKey?: string | number;
 }
 
-export function KpiHeader({ kpis, findings }: KpiHeaderProps) {
-  const circularExposure = findings
-    .filter(f => f.category === "circular_trading")
-    .reduce((sum, f) => sum + f.recoverable_amount_inr, 0);
+interface TileProps {
+  label: string;
+  value: React.ReactNode;
+  detail: string;
+  accent: string;
+  valueClass?: string;
+}
 
-  const blockedITC = findings
-    .filter(f => f.category === "blocked_itc_missing_gstr2b" || f.category === "cancelled_gstin")
-    .reduce((sum, f) => sum + f.recoverable_amount_inr, 0);
+function Tile({ label, value, detail, accent, valueClass }: TileProps) {
+  return (
+    <article className="relative overflow-hidden rounded-lg border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <span className={`absolute inset-y-0 left-0 w-[3px] ${accent}`} aria-hidden="true" />
+      <div className="pl-3">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">{label}</p>
+        <p
+          className={`mt-3 text-[28px] font-semibold leading-8 tracking-tight tabular-nums ${
+            valueClass ?? "text-ink"
+          }`}
+        >
+          {value}
+        </p>
+        <p className="mt-2 text-xs leading-5 text-muted">{detail}</p>
+      </div>
+    </article>
+  );
+}
 
-  const tiles = [
-    {
-      label: "Total Recoverable Cash",
-      value: formatINR(kpis.total_recoverable_inr),
-      iconColor: "bg-emerald-500",
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm0 12c-1.105 0-2-.895-2-2s.895-2 2-2 2 .895 2 2-.895 2-2 2z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M0 0h24v24H0z" />
-        </svg>
-      ),
-      valueColor: "text-emerald-700",
-    },
-    {
-      label: "Circular Trading Exposure",
-      value: formatINR(circularExposure),
-      iconColor: "bg-crimson-500",
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      valueColor: "text-crimson-700",
-    },
-    {
-      label: "Blocked / At-Risk ITC",
-      value: formatINR(blockedITC),
-      iconColor: "bg-amber-500",
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      valueColor: "text-amber-700",
-    },
-    {
-      label: "Documents Audited",
-      value: kpis.total_invoices.toLocaleString("en-IN"),
-      iconColor: "bg-cobalt-500",
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      ),
-      valueColor: "text-cobalt-700",
-    },
-  ];
+export function KpiHeader({ kpis, findings, isDemo, animationKey }: KpiHeaderProps) {
+  const flaggedDocuments = uniqueDocuments(findings).length;
+  const ringCount = findings.filter((f) => f.category === "circular_trading").length;
+  const critical = kpis.critical_findings;
+  const high = kpis.high_findings;
+  const ringTax = findings
+    .filter((f) => f.category === "circular_trading")
+    .reduce((sum, f) => sum + f.recoverable_amount_inr, 0);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      {tiles.map((tile, i) => (
-        <div key={i} className="rounded-2xl bg-white border border-card-border p-5 shadow-sm hover:shadow-md transition-shadow">
-          <div className="flex items-start justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className={`w-8 h-8 rounded-lg ${tile.iconColor} flex items-center justify-center`}>
-                  {tile.icon}
-                </span>
-              </div>
-              <p className="text-sm font-medium text-slate-500">{tile.label}</p>
-              <p className={`text-2xl sm:text-3xl font-bold tabular-nums mt-1 ${tile.valueColor}`}>
-                {tile.value}
-              </p>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
+    <section aria-label="Audit summary">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Tile
+          label="Net recoverable"
+          value={<AnimatedNumber value={kpis.total_recoverable_inr} isCurrency={true} animationKey={animationKey} />}
+          detail={`Unique money across ${flaggedDocuments} flagged document${
+            flaggedDocuments === 1 ? "" : "s"
+          } — duplicate findings on the same invoice count once`}
+          accent="bg-brand"
+          valueClass="text-brand-strong"
+        />
+        {isDemo ? (
+          <>
+            <Tile
+              label="Circular trading exposure"
+              value={<AnimatedNumber value={kpis.circular_exposure_inr} isCurrency={true} animationKey={animationKey} />}
+              detail={`Value circulating inside ${ringCount} detected ring${
+                ringCount === 1 ? "" : "s"
+              } — the tax at risk is ${formatINR(ringTax)}`}
+              accent="bg-danger"
+              valueClass="text-danger"
+            />
+            <Tile
+              label="Blocked / at-risk ITC"
+              value={<AnimatedNumber value={kpis.blocked_itc_inr} isCurrency={true} animationKey={animationKey} />}
+              detail="Missing GSTR-2B entries and invoices from cancelled GSTINs"
+              accent="bg-warning"
+              valueClass="text-warning"
+            />
+          </>
+        ) : (
+          <>
+            <Tile
+              label="Circular trading exposure"
+              value="Not run"
+              detail="Ring detection needs the full transaction graph. Uploads are checked for HSN overcharge only."
+              accent="bg-line-strong"
+              valueClass="text-xl text-muted"
+            />
+            <Tile
+              label="Blocked / at-risk ITC"
+              value="Not run"
+              detail="GSTR-2B reconciliation and cancelled-GSTIN checks are not run on uploaded invoices yet."
+              accent="bg-line-strong"
+              valueClass="text-xl text-muted"
+            />
+          </>
+        )}
+        <Tile
+          label="Audit scope"
+          value={<AnimatedNumber value={kpis.total_invoices} isCurrency={false} animationKey={animationKey} />}
+          detail={`Invoices from ${formatNumber(kpis.total_vendors)} vendor${
+            kpis.total_vendors === 1 ? "" : "s"
+          } · ₹${formatNumber(Math.round(kpis.total_taxable_inr))} taxable value`}
+          accent="bg-line-strong"
+        />
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-danger-line bg-danger-soft px-2.5 py-1 font-medium text-danger">
+          <span className="h-1.5 w-1.5 rounded-full bg-danger" aria-hidden="true" />
+          {critical} critical
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-warning-line bg-warning-soft px-2.5 py-1 font-medium text-warning">
+          <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
+          {high} high
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-medium text-ink-soft">
+          {kpis.findings_count} finding{kpis.findings_count === 1 ? "" : "s"}
+        </span>
+        <span className="ml-auto hidden text-muted sm:inline">
+          Every amount is computed from the source documents.
+        </span>
+      </div>
+    </section>
   );
 }

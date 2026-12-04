@@ -1,5 +1,6 @@
 {
   "HSN_CODES": [
+    {"code": "4819", "description": "Cartons, boxes, cases of corrugated paper or paperboard", "rate_percent": 5, "blocked_u/s_17_5": false},
     {"code": "1006", "description": "Rice (Basmati and others)", "rate_percent": 5},
     {"code": "1007", "description": "Other cereals", "rate_percent": 12},
     {"code": "3004", "description": "Medicaments (excluding therapeutic enzymes)", "rate_percent": 12},
